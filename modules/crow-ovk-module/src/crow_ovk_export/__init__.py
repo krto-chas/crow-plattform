@@ -1,3 +1,4 @@
+from .header import ProtocolHeader, ProtocolInspector
 from .pdf import intyg_pdf, protocol_pdf
 from .signing import (
     ALGORITHM,
@@ -9,6 +10,8 @@ from .signing import (
 __all__ = [
     "ALGORITHM",
     "ExportSignatureError",
+    "ProtocolHeader",
+    "ProtocolInspector",
     "intyg_pdf",
     "protocol_pdf",
     "sign_export_path",

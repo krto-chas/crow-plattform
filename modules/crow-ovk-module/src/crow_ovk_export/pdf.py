@@ -8,15 +8,20 @@ varje sida och saknar verifieringsuppgifter.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
+from datetime import date
 from importlib.resources import as_file, files
 from typing import Any, Literal
 
 import segno
 from fpdf import FPDF
+from fpdf.fonts import FontFace
 
 from crow_ovk import CheckStatus, FindingSeverity, InspectionConclusion
 from crow_ovk_intyg import IntygResult, OvkIntyg
 from crow_ovk_workflow import AggregatStatus, FastighetsnivaStatus, OvkWorkflowRecord
+
+from .header import ProtocolHeader, ProtocolInspector
 
 _FONT_FAMILY = "CrowSans"
 _FONT_FILES: dict[Literal["", "B", "I"], str] = {
@@ -67,6 +72,16 @@ _TYPE_LABELS = {
     "aterkommande": "Återkommande besiktning",
 }
 
+# Mallens fråga "Samtliga ventilationssystem för byggnaden ingår i besiktning".
+_SAMTLIGA_SYSTEM_LABELS = {
+    FastighetsnivaStatus.SAMTLIGA_BESIKTADE: "Ja",
+    FastighetsnivaStatus.DELVIS_BESIKTADE: "Nej",
+    FastighetsnivaStatus.SYSTEMFORTECKNING_EJ_BEKRAFTAD: "Ej bekräftat",
+}
+
+_EMPTY = "–"
+_LABEL_STYLE = FontFace(emphasis="BOLD", fill_color=(244, 246, 248))
+
 
 class _CrowPdf(FPDF):
     def __init__(self, footer_text: str, *, draft: bool = False) -> None:
@@ -115,6 +130,153 @@ def _kv(pdf: FPDF, key: str, value: str) -> None:
     pdf.cell(58, 7, key, border=1)
     pdf.set_font(_FONT_FAMILY, size=10)
     pdf.multi_cell(0, 7, value, border=1, new_x="LMARGIN", new_y="NEXT")
+
+
+def _text(value: str | int | date | None) -> str:
+    """Skriv en uppgift, eller ett streck när den saknas."""
+    if value is None:
+        return _EMPTY
+    if isinstance(value, date):
+        return value.isoformat()
+    return str(value).strip() or _EMPTY
+
+
+def _grid(pdf: FPDF, rows: Sequence[tuple[str, str, str, str]]) -> None:
+    """Uppgifter i två spalter: rubrik, värde, rubrik, värde. Långa värden radbryts."""
+    pdf.set_font(_FONT_FAMILY, size=9)
+    # Celler utan egen stil fylls med aktuell fyllnadsfärg; nollställ den så att
+    # resultatbannerns färg inte följer med in i tabellen.
+    pdf.set_fill_color(255, 255, 255)
+    with pdf.table(
+        col_widths=(42, 53, 42, 53),
+        first_row_as_headings=False,
+        line_height=5,
+        text_align="LEFT",
+        v_align="TOP",
+        padding=1,
+    ) as table:
+        for left_label, left_value, right_label, right_value in rows:
+            row = table.row()
+            row.cell(left_label, style=_LABEL_STYLE)
+            row.cell(left_value)
+            row.cell(right_label, style=_LABEL_STYLE)
+            row.cell(right_value)
+
+
+def _protocol_head(pdf: FPDF, header: ProtocolHeader, inspection_id: str) -> None:
+    building = header.building_name.strip()
+    if building and header.building_number.strip():
+        building = f"{building} ({header.building_number.strip()})"
+    _heading(pdf, "Fastighet och byggnad")
+    _grid(
+        pdf,
+        (
+            (
+                "Fastighetsbeteckning",
+                _text(header.fastighetsbeteckning),
+                "Referensnr",
+                _text(header.referensnr),
+            ),
+            ("Byggnad", _text(building), "Verksamhet", _text(header.activity)),
+            (
+                "Byggnadens adress",
+                _text(header.building_address),
+                "BRA",
+                f"{header.bra_m2.replace('.', ',')} m²" if header.bra_m2.strip() else _EMPTY,
+            ),
+            (
+                "Antal lägenheter",
+                _text(header.apartments),
+                "Antal lokaler",
+                _text(header.premises),
+            ),
+        ),
+    )
+    _heading(pdf, "Byggnadsägare och förvaltare")
+    _grid(
+        pdf,
+        (
+            ("Byggnadsägare", _text(header.owner_name), "Förvaltare", _text(header.manager_name)),
+            ("Postadress", _text(header.owner_address), "Telefon", _text(header.manager_phone)),
+            (
+                "Faktureringsadress",
+                _text(header.billing_address),
+                "E-post",
+                _text(header.manager_email),
+            ),
+        ),
+    )
+    _heading(pdf, "Besiktning")
+    _grid(
+        pdf,
+        (
+            (
+                "Besiktnings-ID",
+                inspection_id,
+                "Besiktningstyp",
+                _TYPE_LABELS.get(header.inspection_type, _text(header.inspection_type)),
+            ),
+            (
+                "Besiktningsdatum",
+                _text(header.inspection_date),
+                "Planerat datum",
+                _text(header.planned_date),
+            ),
+            (
+                "Föregående besiktning",
+                _text(header.previous_inspection_date),
+                "Nästa besiktning",
+                _text(header.next_inspection_date)
+                if header.next_inspection_date is not None
+                else "Anges i intyget",
+            ),
+            (
+                "Besiktningsman",
+                _text(header.inspector.name if header.inspector else None),
+                "Behörighet",
+                _text(header.inspector.behorighet if header.inspector else None),
+            ),
+        ),
+    )
+
+
+def _signing_block(pdf: FPDF, inspector: ProtocolInspector, samtliga_system: str) -> None:
+    """Besiktningsmannens uppgifter och plats för underskrift, hållna på samma sida."""
+    if pdf.get_y() + 78 > pdf.h - 18:
+        pdf.add_page()
+    _heading(pdf, "Besiktningsman och underskrift")
+    _grid(
+        pdf,
+        (
+            ("Namn", _text(inspector.name), "Företag", _text(inspector.company)),
+            ("Telefon", _text(inspector.phone), "E-post", _text(inspector.email)),
+            ("Postadress", _text(inspector.address), "Behörighet", _text(inspector.behorighet)),
+            (
+                "Certifieringsorgan",
+                _text(inspector.certification_body),
+                "Certifikatnummer",
+                _text(inspector.certificate_number),
+            ),
+            (
+                "Giltigt t.o.m.",
+                _text(inspector.certificate_valid_to),
+                "Samtliga system ingår",
+                samtliga_system,
+            ),
+        ),
+    )
+    pdf.ln(16)
+    top = pdf.get_y()
+    left = pdf.l_margin
+    pdf.set_draw_color(24, 33, 43)
+    pdf.line(left, top, left + 80, top)
+    pdf.line(left + 95, top, left + 190, top)
+    pdf.set_font(_FONT_FAMILY, size=8)
+    pdf.set_text_color(82, 97, 111)
+    pdf.set_xy(left, top + 1)
+    pdf.cell(95, 5, "Ort och datum")
+    pdf.cell(95, 5, f"Underskrift, {inspector.name}", new_x="LMARGIN", new_y="NEXT")
+    pdf.set_text_color(24, 33, 43)
 
 
 def _table_header(pdf: FPDF, columns: tuple[tuple[str, int], ...]) -> None:
@@ -208,16 +370,25 @@ def _flow_section(pdf: FPDF, flow: dict[str, Any]) -> None:
 
 
 def protocol_pdf(
-    record: OvkWorkflowRecord, *, flow_protocol: dict[str, Any] | None = None
+    record: OvkWorkflowRecord,
+    *,
+    flow_protocol: dict[str, Any] | None = None,
+    header: ProtocolHeader | None = None,
 ) -> bytes:
+    """Renderar protokollet. Med ``header`` skrivs mallens A-del, datum och
+    signeringsblock; utan den (poster utan registrerad fastighet) skrivs bara
+    det som står i själva besiktningsposten."""
     inspection = record.inspection
     pdf = _CrowPdf(f"OVK-protokoll · Besiktnings-ID {inspection.inspection_id} · Crow-plattformen")
     pdf.add_page()
     _title(pdf, "OVK-PROTOKOLL")
-    _kv(pdf, "Byggnad", f"{inspection.ovk_object.name} ({inspection.ovk_object.building_id})")
-    _kv(pdf, "Adress", inspection.ovk_object.address or "-")
-    _kv(pdf, "Projekt", inspection.ovk_object.project_id)
-    _kv(pdf, "Besiktnings-ID", inspection.inspection_id)
+    if header is not None:
+        _protocol_head(pdf, header, inspection.inspection_id)
+    else:
+        _kv(pdf, "Byggnad", f"{inspection.ovk_object.name} ({inspection.ovk_object.building_id})")
+        _kv(pdf, "Adress", inspection.ovk_object.address or "-")
+        _kv(pdf, "Projekt", inspection.ovk_object.project_id)
+        _kv(pdf, "Besiktnings-ID", inspection.inspection_id)
 
     _heading(pdf, "Ventilationssystem")
     _table_header(pdf, (("System", 35), ("Typ", 25), ("Benämning", 130)))
@@ -283,6 +454,13 @@ def protocol_pdf(
         _CONCLUSION_LABELS[inspection.conclusion],
         positive=inspection.conclusion is InspectionConclusion.APPROVED,
     )
+    if header is not None and header.inspector is not None:
+        samtliga = (
+            _SAMTLIGA_SYSTEM_LABELS[record.coverage.fastighetsniva]
+            if record.coverage is not None
+            else _EMPTY
+        )
+        _signing_block(pdf, header.inspector, samtliga)
     return bytes(pdf.output())
 
 

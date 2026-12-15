@@ -18,6 +18,7 @@ from fastapi.responses import Response
 from crow_ovk_intyg import OvkIntygRepository, intyg_verification_code, intyg_verify_url
 from crow_ovk_workflow import OvkWorkflowRepository
 
+from .ovk_protocol_header import protocol_header
 from .ovk_protocol_source import require_current_protocol_source
 
 _SIGNING_KEY_ENV = "CROW_EXPORT_SIGNING_KEY"
@@ -160,7 +161,11 @@ def _render(
                     },
                 )
             flow = require_current_protocol_source(data_root, project_id, document_id, record)
-            return protocol_pdf(record, flow_protocol=flow)
+            return protocol_pdf(
+                record,
+                flow_protocol=flow,
+                header=protocol_header(data_root, project_id, record),
+            )
         intyg = intyg_repository.load(project_id, document_id)
         return intyg_pdf(
             intyg,
