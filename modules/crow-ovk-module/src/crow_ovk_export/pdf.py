@@ -22,6 +22,7 @@ from crow_ovk import CheckStatus, FindingSeverity, InspectionConclusion, OvkFind
 from crow_ovk_field.positions import position_by_id
 from crow_ovk_intyg import IntygResult, OvkIntyg
 from crow_ovk_workflow import AggregatStatus, FastighetsnivaStatus, OvkWorkflowRecord
+from crow_ovk_workflow.field_bridge import unit_sort_key
 
 from .header import ProtocolHeader, ProtocolInspector
 
@@ -385,66 +386,138 @@ def _result_banner(pdf: FPDF, label: str, *, positive: bool) -> None:
     pdf.set_text_color(24, 33, 43)
 
 
-def _flow_section(pdf: FPDF, flow: dict[str, Any]) -> None:
-    directions = {
-        "tilluftsdon": "Tilluft",
-        "franluftsdon": "Frånluft",
-        "overluftsdon": "Överluft",
-    }
-    statuses = {
-        "pending": "Ej mätt",
-        "measured": "Uppmätt",
-        "not_measurable": "Ej mätbar",
-    }
+_FLOW_DIRECTIONS = {
+    "tilluftsdon": "Tilluft",
+    "franluftsdon": "Frånluft",
+    "overluftsdon": "Överluft",
+}
+_FLOW_STATUSES = {
+    "pending": "Ej mätt",
+    "measured": "",
+    "not_measurable": "Ej mätbar",
+}
+_SUM_STYLE = FontFace(emphasis="BOLD", fill_color=(244, 246, 248))
 
-    def value(item: Any) -> str:
-        return "—" if item is None else str(item).replace(".", ",")
 
-    def line(text: str) -> None:
-        pdf.set_font(_FONT_FAMILY, size=10)
-        pdf.multi_cell(0, 6, text, new_x="LMARGIN", new_y="NEXT")
+def _number(item: Any) -> str:
+    """Tal med decimalkomma, eller streck när värdet saknas."""
+    return _EMPTY if item is None else str(item).replace(".", ",")
 
-    def summary(row: dict[str, Any]) -> None:
-        system = row["system_id"] or "System ej angivet"
-        direction = directions.get(row["direction"], row["direction"])
-        unit = row["unit_of_measure"]
-        completeness = "Komplett" if row["comparison_complete"] else "Ofullständig"
-        line(f"{system} · {direction} · {completeness}")
-        line(
-            f"Projekterat: {value(row['designed_sum'])} {unit} · "
-            f"Uppmätt: {value(row['measured_sum'])} {unit}"
-        )
-        line(
-            f"Mätta don: {row['measured_count']}/{row['point_count']} · "
-            f"Avvikelse (%): {value(row['deviation_percent'])}"
-        )
 
-    _heading(pdf, "Flödesprotokoll")
-    line("Delsummor är inte fullständiga systemflöden.")
-    if not flow["groups"]:
-        line("Inga registrerade mätpunkter.")
-        return
-    _heading(pdf, "Systemsummering")
-    for row in flow["system_totals"]:
-        summary(row)
-    _heading(pdf, "Mätpunkter per lägenhet eller utrymme")
-    for group in flow["groups"]:
-        line(f"Utrymme: {group['unit_number']}")
-        summary(group)
-        unit = group["unit_of_measure"]
-        for point in group["points"]:
-            room = point["room_name"] or point["room_id"] or "—"
-            status = statuses.get(point["status"], point["status"])
-            line(f"{room} · {point['point_label']} · {status}")
-            line(
-                f"Proj.: {value(point['designed_value'])} {unit} · "
-                f"Uppm.: {value(point['measured_value'])} {unit} · "
-                f"Avvikelse: {value(point['deviation'])} {unit}"
+def _flow_point_note(point: dict[str, Any]) -> str:
+    parts = [_FLOW_STATUSES.get(point["status"], str(point["status"]))]
+    if point["reason"]:
+        parts.append(str(point["reason"]))
+    if point["finding_id"]:
+        parts.append("Se anmärkning")
+    return " · ".join(part for part in parts if part)
+
+
+def _flow_table(pdf: FPDF, unit: str, groups: Sequence[dict[str, Any]]) -> None:
+    """Mätpunkter för ett system och en luftriktning: en rad per don, summa per utrymme."""
+    pdf.set_font(_FONT_FAMILY, size=9)
+    pdf.set_fill_color(255, 255, 255)
+    with pdf.table(
+        col_widths=(26, 38, 28, 20, 20, 20, 38),
+        headings_style=_HEAD_STYLE,
+        line_height=5,
+        text_align="LEFT",
+        v_align="TOP",
+        padding=1,
+    ) as table:
+        head = table.row()
+        for label, align in (
+            ("Utrymme", None),
+            ("Rum", None),
+            ("Don", None),
+            (f"Proj. {unit}", "R"),
+            (f"Uppm. {unit}", "R"),
+            (f"Avvik. {unit}", "R"),
+            ("Notering", None),
+        ):
+            head.cell(label, align=align)
+        for group in groups:
+            number = str(group["unit_number"])
+            for point in group["points"]:
+                row = table.row()
+                row.cell(number)
+                row.cell(str(point["room_name"] or point["room_id"] or _EMPTY))
+                row.cell(str(point["point_label"]))
+                row.cell(_number(point["designed_value"]), align="R")
+                row.cell(_number(point["measured_value"]), align="R")
+                row.cell(_number(point["deviation"]), align="R")
+                row.cell(_flow_point_note(point))
+            percent = group["deviation_percent"]
+            total = table.row(style=_SUM_STYLE)
+            total.cell(f"Summa {number}", colspan=3)
+            total.cell(_number(group["designed_sum"]), align="R")
+            total.cell(_number(group["measured_sum"]), align="R")
+            total.cell(f"{_number(percent)} %" if percent is not None else _EMPTY, align="R")
+            total.cell(
+                f"{group['measured_count']}/{group['point_count']} don"
+                + ("" if group["comparison_complete"] else " · Ofullständig")
             )
-            if point["reason"]:
-                line(f"Orsak: {point['reason']}")
-            if point["finding_id"]:
-                line(f"Anmärkning: {point['finding_id']}")
+
+
+def _flow_section(pdf: FPDF, flow: dict[str, Any]) -> None:
+    def note(text: str) -> None:
+        pdf.set_font(_FONT_FAMILY, style="I", size=8)
+        pdf.set_text_color(82, 97, 111)
+        pdf.multi_cell(0, 4, text, new_x="LMARGIN", new_y="NEXT")
+        pdf.set_text_color(24, 33, 43)
+
+    _section(pdf, "Flödesprotokoll")
+    if not flow["groups"]:
+        pdf.set_font(_FONT_FAMILY, size=10)
+        pdf.cell(0, 7, "Inga registrerade mätpunkter.", new_x="LMARGIN", new_y="NEXT")
+        return
+    _table(
+        pdf,
+        (
+            ("System", 34),
+            ("Luft", 22),
+            ("Projekterat", 28),
+            ("Uppmätt", 28),
+            ("Avvikelse", 24),
+            ("Mätta don", 22),
+            ("Underlag", 32),
+        ),
+        [
+            (
+                str(row["system_id"] or "Ej angivet"),
+                _FLOW_DIRECTIONS.get(row["direction"], str(row["direction"])),
+                f"{_number(row['designed_sum'])} {row['unit_of_measure']}",
+                f"{_number(row['measured_sum'])} {row['unit_of_measure']}",
+                f"{_number(row['deviation_percent'])} %"
+                if row["deviation_percent"] is not None
+                else _EMPTY,
+                f"{row['measured_count']}/{row['point_count']}",
+                "Komplett" if row["comparison_complete"] else "Ofullständig",
+            )
+            for row in flow["system_totals"]
+        ],
+    )
+    pdf.ln(1)
+    note(
+        "Summorna avser de don som mätts i besiktningen och är inte fullständiga "
+        "systemflöden. Avvikelsen i procent anges bara när alla don har både "
+        "projekterat och uppmätt värde."
+    )
+
+    tables: dict[tuple[str, str, str], list[dict[str, Any]]] = {}
+    for group in flow["groups"]:
+        key = (
+            str(group["system_id"] or ""),
+            str(group["direction"]),
+            str(group["unit_of_measure"]),
+        )
+        tables.setdefault(key, []).append(group)
+    for (system_id, direction, unit), groups in sorted(tables.items()):
+        label = _FLOW_DIRECTIONS.get(direction, direction)
+        _section(pdf, f"Mätpunkter · {system_id or 'System ej angivet'} · {label}")
+        _flow_table(
+            pdf, unit, sorted(groups, key=lambda item: unit_sort_key(str(item["unit_number"])))
+        )
 
 
 def protocol_pdf(

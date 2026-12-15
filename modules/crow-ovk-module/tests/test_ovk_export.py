@@ -374,12 +374,54 @@ def test_flow_pdf_renders_incomplete_projection() -> None:
         "Flödesprotokoll",
         "Ofullständig",
         "8,5 l/s",
-        "1201",
-        "Ej mätbar",
-        "Blockerat don",
-        "Anmärkning: f1",
+        "Mätpunkter · FTX01 · Frånluft",
+        "Proj. l/s",
+        "1201 Kök FD1 10 8,5 -1,5 Se anmärkning",
+        "1201 Bad FD2 10 – – Ej mätbar · Blockerat don",
+        "Summa 1201 20 8,5 – 1/2 don · Ofullständig",
     ):
         assert marker in text
+    # Fältappens interna anmärknings-id skrivs inte ut i protokollet.
+    assert "f1" not in text
+
+
+def test_flow_pdf_orders_units_port_by_port() -> None:
+    def group(number: str) -> dict[str, object]:
+        return {
+            "system_id": "FF1",
+            "direction": "franluftsdon",
+            "unit_of_measure": "l/s",
+            "unit_number": number,
+            "designed_sum": "10",
+            "measured_sum": "10",
+            "measured_count": 1,
+            "point_count": 1,
+            "comparison_complete": True,
+            "deviation_percent": "0",
+            "points": [
+                {
+                    "room_name": "Kök",
+                    "room_id": "r",
+                    "point_label": "FD1",
+                    "status": "measured",
+                    "designed_value": "10",
+                    "measured_value": "10",
+                    "deviation": "0",
+                    "reason": None,
+                    "finding_id": None,
+                }
+            ],
+        }
+
+    numbers = ("10-1001", "9-1101", "9-1001")
+    flow = {
+        "system_totals": [{key: value for key, value in group("x").items() if key != "points"}],
+        "groups": [group(number) for number in numbers],
+    }
+    text = _pdf_text(protocol_pdf(_record(), flow_protocol=flow))
+    positions = [text.index(f"Summa {number}") for number in ("9-1001", "9-1101", "10-1001")]
+    assert positions == sorted(positions)
+    assert "Summa 9-1001 10 10 0 % 1/1 don" in text
 
 
 def test_protocol_export_rejects_missing_field_source(

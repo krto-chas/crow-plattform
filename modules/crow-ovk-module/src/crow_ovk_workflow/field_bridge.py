@@ -72,7 +72,7 @@ def _classification_of(severity: FindingSeverity, classification: int | None) ->
     return 0
 
 
-def _unit_sort_key(number: str) -> tuple[int, int, str, int]:
+def unit_sort_key(number: str) -> tuple[int, int, str, int]:
     """Rena nummer först, sedan port för port ("9-1101" före "10-1001")."""
 
     # isdigit() godtar tecken som int() avvisar ("5²"); bara vanliga siffror räknas.
@@ -116,7 +116,7 @@ def build_protokoll_utkast(data: FieldInspectionData) -> FaltProtokollUtkast:
         except KeyError:
             defect_label = defect_type
         position = default_position_for(defect_type)
-        unique_numbers = tuple(sorted(set(numbers), key=_unit_sort_key))
+        unique_numbers = tuple(sorted(set(numbers), key=unit_sort_key))
         location = f" – {room_label}" if room_label else ""
         text = f"{defect_label}{location}: {', '.join(unique_numbers)}"
         rows.append(
