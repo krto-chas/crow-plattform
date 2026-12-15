@@ -8,6 +8,7 @@ varje sida och saknar verifieringsuppgifter.
 
 from __future__ import annotations
 
+import re
 from collections.abc import Sequence
 from datetime import date
 from importlib.resources import as_file, files
@@ -17,7 +18,8 @@ import segno
 from fpdf import FPDF
 from fpdf.fonts import FontFace
 
-from crow_ovk import CheckStatus, FindingSeverity, InspectionConclusion
+from crow_ovk import CheckStatus, FindingSeverity, InspectionConclusion, OvkFinding
+from crow_ovk_field.positions import position_by_id
 from crow_ovk_intyg import IntygResult, OvkIntyg
 from crow_ovk_workflow import AggregatStatus, FastighetsnivaStatus, OvkWorkflowRecord
 
@@ -36,12 +38,6 @@ _CHECK_LABELS = {
     CheckStatus.FAIL: "Underkänd",
     CheckStatus.NOT_CHECKED: "Ej kontrollerad",
     CheckStatus.NOT_APPLICABLE: "Ej tillämplig",
-}
-
-_SEVERITY_LABELS = {
-    FindingSeverity.INFO: "Info",
-    FindingSeverity.MINOR: "Mindre",
-    FindingSeverity.MAJOR: "Allvarlig",
 }
 
 _CONCLUSION_LABELS = {
@@ -79,7 +75,21 @@ _SAMTLIGA_SYSTEM_LABELS = {
     FastighetsnivaStatus.SYSTEMFORTECKNING_EJ_BEKRAFTAD: "Ej bekräftat",
 }
 
+# Mallens utfallskolumn (B3/D): "–" upplysning, 1 bör åtgärdas, 2 väsentlig brist.
+_UTFALL_LABELS = {
+    FindingSeverity.INFO: "–",
+    FindingSeverity.MINOR: "1",
+    FindingSeverity.MAJOR: "2",
+}
+_UTFALL_LEGEND = (
+    "Utfall: 2 = väsentlig brist, ej godkänt · 1 = godkänt men bör åtgärdas snarast · "
+    "– = upplysning."
+)
+# Protokollbryggan skriver positionen först i texten: "[2.7] Smutsigt don ...".
+_POSITION_PREFIX = re.compile(r"^\[(\d{1,2}\.\d{1,2})\]\s+", re.ASCII)
+
 _EMPTY = "–"
+_HEAD_STYLE = FontFace(emphasis="BOLD", fill_color=(238, 242, 245))
 _LABEL_STYLE = FontFace(emphasis="BOLD", fill_color=(244, 246, 248))
 
 
@@ -125,6 +135,13 @@ def _heading(pdf: FPDF, text: str) -> None:
     pdf.cell(0, 8, text, new_x="LMARGIN", new_y="NEXT")
 
 
+def _section(pdf: FPDF, text: str) -> None:
+    """Rubrik som inte lämnas ensam sist på sidan."""
+    if pdf.get_y() + 32 > pdf.h - 18:
+        pdf.add_page()
+    _heading(pdf, text)
+
+
 def _kv(pdf: FPDF, key: str, value: str) -> None:
     pdf.set_font(_FONT_FAMILY, style="B", size=10)
     pdf.cell(58, 7, key, border=1)
@@ -163,11 +180,72 @@ def _grid(pdf: FPDF, rows: Sequence[tuple[str, str, str, str]]) -> None:
             row.cell(right_value)
 
 
+def _table(
+    pdf: FPDF,
+    columns: Sequence[tuple[str, int]],
+    rows: Sequence[Sequence[str]],
+    *,
+    centered: Sequence[int] = (),
+) -> None:
+    """Tabell med radbrytning i cellerna och rubrikraden upprepad vid sidbyte."""
+    pdf.set_font(_FONT_FAMILY, size=9)
+    pdf.set_fill_color(255, 255, 255)
+    with pdf.table(
+        col_widths=tuple(width for _, width in columns),
+        headings_style=_HEAD_STYLE,
+        line_height=5,
+        text_align="LEFT",
+        v_align="TOP",
+        padding=1,
+    ) as table:
+        head = table.row()
+        for index, (label, _) in enumerate(columns):
+            head.cell(label, align="C" if index in centered else None)
+        for cells in rows:
+            row = table.row()
+            for index, text in enumerate(cells):
+                row.cell(text, align="C" if index in centered else None)
+
+
+def _finding_row(finding: OvkFinding) -> tuple[str, str, str]:
+    """Position, text och utfall för en anmärkning enligt mallens B3/D."""
+    match = _POSITION_PREFIX.match(finding.description)
+    if match is None:
+        return (_EMPTY, finding.description, _UTFALL_LABELS[finding.severity])
+    position_id = match.group(1)
+    try:
+        position = f"{position_id} {position_by_id(position_id).label}"
+    except KeyError:
+        position = position_id
+    return (position, finding.description[match.end() :], _UTFALL_LABELS[finding.severity])
+
+
+def _findings_section(pdf: FPDF, findings: Sequence[OvkFinding]) -> None:
+    columns = (("Pos", 40), ("Anmärkning", 132), ("Utfall", 18))
+    remarks = [item for item in findings if item.severity is not FindingSeverity.INFO]
+    notes = [item for item in findings if item.severity is FindingSeverity.INFO]
+    _section(pdf, "Anmärkningar")
+    if remarks:
+        _table(pdf, columns, [_finding_row(item) for item in remarks], centered=(2,))
+    else:
+        pdf.set_font(_FONT_FAMILY, size=10)
+        pdf.cell(0, 7, "Inga anmärkningar.", new_x="LMARGIN", new_y="NEXT")
+    if notes:
+        _section(pdf, "Upplysningar")
+        _table(pdf, columns, [_finding_row(item) for item in notes], centered=(2,))
+    if findings:
+        pdf.ln(1)
+        pdf.set_font(_FONT_FAMILY, style="I", size=8)
+        pdf.set_text_color(82, 97, 111)
+        pdf.multi_cell(0, 4, _UTFALL_LEGEND, new_x="LMARGIN", new_y="NEXT")
+        pdf.set_text_color(24, 33, 43)
+
+
 def _protocol_head(pdf: FPDF, header: ProtocolHeader, inspection_id: str) -> None:
     building = header.building_name.strip()
     if building and header.building_number.strip():
         building = f"{building} ({header.building_number.strip()})"
-    _heading(pdf, "Fastighet och byggnad")
+    _section(pdf, "Fastighet och byggnad")
     _grid(
         pdf,
         (
@@ -192,7 +270,7 @@ def _protocol_head(pdf: FPDF, header: ProtocolHeader, inspection_id: str) -> Non
             ),
         ),
     )
-    _heading(pdf, "Byggnadsägare och förvaltare")
+    _section(pdf, "Byggnadsägare och förvaltare")
     _grid(
         pdf,
         (
@@ -206,7 +284,7 @@ def _protocol_head(pdf: FPDF, header: ProtocolHeader, inspection_id: str) -> Non
             ),
         ),
     )
-    _heading(pdf, "Besiktning")
+    _section(pdf, "Besiktning")
     _grid(
         pdf,
         (
@@ -244,7 +322,7 @@ def _signing_block(pdf: FPDF, inspector: ProtocolInspector, samtliga_system: str
     """Besiktningsmannens uppgifter och plats för underskrift, hållna på samma sida."""
     if pdf.get_y() + 78 > pdf.h - 18:
         pdf.add_page()
-    _heading(pdf, "Besiktningsman och underskrift")
+    _section(pdf, "Besiktningsman och underskrift")
     _grid(
         pdf,
         (
@@ -390,54 +468,49 @@ def protocol_pdf(
         _kv(pdf, "Projekt", inspection.ovk_object.project_id)
         _kv(pdf, "Besiktnings-ID", inspection.inspection_id)
 
-    _heading(pdf, "Ventilationssystem")
-    _table_header(pdf, (("System", 35), ("Typ", 25), ("Benämning", 130)))
-    for system in inspection.systems:
-        _table_row(pdf, ((system.system_id, 35), (system.system_type, 25), (system.label, 130)))
+    _section(pdf, "Ventilationssystem")
+    _table(
+        pdf,
+        (("System", 35), ("Typ", 25), ("Benämning", 130)),
+        [(system.system_id, system.system_type, system.label) for system in inspection.systems],
+    )
 
-    _heading(pdf, "Kontrollpunkter")
-    _table_header(pdf, (("Punkt", 60), ("System", 30), ("Status", 40), ("Notering", 60)))
-    for checkpoint in inspection.checkpoints:
-        _table_row(
-            pdf,
+    _section(pdf, "Kontrollpunkter")
+    _table(
+        pdf,
+        (("Punkt", 62), ("System", 24), ("Status", 32), ("Notering", 72)),
+        [
             (
-                (checkpoint.label, 60),
-                (checkpoint.system_id or "-", 30),
-                (_CHECK_LABELS[checkpoint.status], 40),
-                (checkpoint.note or "-", 60),
-            ),
-        )
-
-    _heading(pdf, "Anmärkningar")
-    if inspection.findings:
-        _table_header(pdf, (("ID", 20), ("Beskrivning", 90), ("Allvar", 30), ("Åtgärd krävs", 50)))
-        for finding in inspection.findings:
-            _table_row(
-                pdf,
-                (
-                    (finding.finding_id, 20),
-                    (finding.description, 90),
-                    (_SEVERITY_LABELS[finding.severity], 30),
-                    ("Ja" if finding.action_required else "Nej", 50),
-                ),
+                checkpoint.label,
+                checkpoint.system_id or _EMPTY,
+                _CHECK_LABELS[checkpoint.status],
+                checkpoint.note or _EMPTY,
             )
-    else:
-        pdf.set_font(_FONT_FAMILY, size=10)
-        pdf.cell(0, 7, "Inga anmärkningar.", new_x="LMARGIN", new_y="NEXT")
+            for checkpoint in inspection.checkpoints
+        ],
+    )
+
+    _findings_section(pdf, inspection.findings)
 
     if flow_protocol is not None:
         _flow_section(pdf, flow_protocol)
 
-    _heading(pdf, "Besiktningstäckning - fläktar/aggregat")
+    _section(pdf, "Besiktningstäckning - fläktar/aggregat")
     if record.coverage is not None and record.coverage.aggregat:
-        _table_header(pdf, (("Aggregat", 40), ("Status", 45), ("Motivering (STATED)", 105)))
-        for item in record.coverage.aggregat:
-            note = (
-                f"{item.justification} - {item.stated_by}"
-                if item.status is AggregatStatus.EJ_BESIKTIGAD
-                else "-"
-            )
-            _table_row(pdf, ((item.label, 40), (_AGGREGAT_LABELS[item.status], 45), (note, 105)))
+        _table(
+            pdf,
+            (("Aggregat", 45), ("Status", 35), ("Motivering (STATED)", 110)),
+            [
+                (
+                    item.label,
+                    _AGGREGAT_LABELS[item.status],
+                    f"{item.justification} - {item.stated_by}"
+                    if item.status is AggregatStatus.EJ_BESIKTIGAD
+                    else _EMPTY,
+                )
+                for item in record.coverage.aggregat
+            ],
+        )
         _kv(pdf, "Fastighetsnivå", _FASTIGHETSNIVA_LABELS[record.coverage.fastighetsniva])
     else:
         pdf.set_font(_FONT_FAMILY, size=10)

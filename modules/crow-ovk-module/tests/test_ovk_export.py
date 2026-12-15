@@ -4,6 +4,7 @@ import io
 import json
 import re
 import time
+from dataclasses import replace
 from datetime import date
 from pathlib import Path
 
@@ -175,6 +176,36 @@ def test_protocol_pdf_contains_core_content() -> None:
     assert "Drift och funktion" in text
     assert "Otillräckligt frånluftsflöde i kök" in text
     assert "EJ GODKÄND" in text
+
+
+def test_protocol_pdf_lists_findings_by_position_and_outcome() -> None:
+    record = _record(approved=False)
+    findings = (
+        OvkFinding("r1", "[3.7] För lågt frånluftsflöde – Badrum: 54-1101", FindingSeverity.MAJOR),
+        OvkFinding(
+            "r2", "[2.7] Smutsigt frånluftsdon – Kök: 54-1101, 54-1102", FindingSeverity.MINOR
+        ),
+        OvkFinding("r3", "[9.9] Okänd position", FindingSeverity.MINOR),
+        OvkFinding("r4", "Friskluftsventil stängd", FindingSeverity.INFO, action_required=False),
+    )
+    inspection = replace(record.inspection, findings=findings)
+    text = _pdf_text(protocol_pdf(replace(record, inspection=inspection)))
+    remarks, _, notes = text.partition("Upplysningar")
+    assert "3.7 Luftflöden För lågt frånluftsflöde – Badrum: 54-1101 2" in remarks
+    assert "2.7 Don Smutsigt frånluftsdon – Kök: 54-1101, 54-1102 1" in remarks
+    assert "9.9 Okänd position 1" in remarks
+    assert "– Friskluftsventil stängd –" in notes
+    # Positionen står i egen kolumn, inte kvar som hakparentes i texten.
+    assert "[3.7]" not in text
+    assert "Utfall: 2 = väsentlig brist" in text
+    assert "Allvar" not in text
+
+
+def test_protocol_pdf_without_findings_has_no_outcome_legend() -> None:
+    text = _pdf_text(protocol_pdf(_record()))
+    assert "Inga anmärkningar." in text
+    assert "Upplysningar" not in text
+    assert "Utfall: 2" not in text
 
 
 def test_intyg_pdf_contains_core_content_and_basis() -> None:
