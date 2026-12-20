@@ -13,7 +13,7 @@ Lägg bara till generella regler när de är verifierade. Märk projektexempel m
 
 - **Behåll spårbarheten.** Spara originaltext, tolkning och källa tillsammans. Ange handling, revision, sida eller CAD-lager och objekt-ID där det finns.
 - **Skilj projektkrav från programbeteende.** Läs projektets teckenförklaring och kravhandlingar för uppdraget. Läs koden för att se vad CROW faktiskt gör. Redovisa skillnader.
-- **Ändra på ett ställe.** Underhåll beteckningar i `modules/crow-vent-module/src/crow_vent/vent_beteckningar_lexikon.json`. Kontrollera även hur `lexicon.py` använder värdena. Täthetsklasser och formel underhålls i `modules/crow-pressure-test-module/src/crow_pressure_test/tathetsprovning_lexikon.json`. Tabellen under Regler och gränsvärden är en avskrift: ändra JSON-filen först och uppdatera sedan avskriften.
+- **Ändra på ett ställe.** Underhåll beteckningar i `modules/crow-vent-module/src/crow_vent/vent_beteckningar_lexikon.json`. Kontrollera även hur `lexicon.py` använder värdena. Täthetsklasser och formel underhålls i `modules/crow-pressure-test-module/src/crow_pressure_test/tathetsprovning_lexikon.json`. Faktorerna per klass står i JSON-filen och som avskrift i `references/tathetsprovning.md`: ändra JSON-filen först och uppdatera sedan avskriften.
 - **Behåll enheterna.** Använd l/s för flöde, Pa för tryck, mm för dimension, m för längd och m² för area. Spara ursprungsenheten vid omräkning.
 - **Lämna okända värden öppna.** Skilj på saknat don, ej mätt, oläsligt värde och uppmätt 0 l/s. Ange vilken uppgift som behövs för att gå vidare.
 
@@ -51,8 +51,7 @@ Använd följande för att kontrollera CROW:s beräkning. Verifiera avtalad klas
 
 | Storhet | Beräkning eller värde | Källa |
 |---|---|---|
-| Läckagefaktor c | A = 0,027 · B = 0,009 · C = 0,003 · D = 0,001 | `tathetsprovning_lexikon.json`, `tightness_classes` |
-| Högsta specifika läckflöde | `f_max = c × abs(p)^0,65` i l/(s·m²), p i Pa | Samma lexikon, `formula` |
+| Högsta specifika läckflöde | `f_max = c × abs(p)^0,65` i l/(s·m²), p i Pa, c enligt täthetsklass | `tathetsprovning_lexikon.json`, `formula` |
 | Högsta totala läckflöde | `q_max = f_max × S` i l/s, S är provdelens omslutande kanalyta i m² | Härlett från lexikonets enhet för f_max |
 
 Behåll tryckets tecken i protokollet. Använd absolutbelopp i potensberäkningen.
