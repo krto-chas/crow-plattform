@@ -3,7 +3,8 @@
 **Datum:** 2026-11-21  
 **Status:** kodankrad granskning, förslag till genomförandeplan; ingen implementation eller merge  
 **Underlag:** `main`, tidigare inventering i `docs/REPOSITORY_ARCHITECTURE_RECOVERY_AUDIT_2026-11-21.md`.  
-**Princip:** Kod, körbara tester och aktuella verifikationsbevis väger tyngre än historiska påståenden. Filförekomst bevisar inte fungerande produkt.
+**Princip:** Kod, körbara tester och aktuella verifikationsbevis väger tyngre än historiska påståenden. Filförekomst bevisar inte fungerande produkt.  
+**Ersatt i del:** ordningen för fas 4 och framåt (avsnitt 6–7) ersätts av `docs/ROADMAP.md` (2026-12-20). Granskningen och besluten D-01–D-08 gäller.
 
 ## 1. Exekutiv slutsats
 
