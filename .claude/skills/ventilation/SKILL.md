@@ -1,7 +1,7 @@
 ---
 name: ventilation
 description: >-
-  Tolka svenska ventilationshandlingar i CROW Platform och granska kod för CAD-lager, kanalsträngar, mängdning, luftflöden, OVK, brandisolering och täthetsprovning. Läs före ändringar i modules/crow-vent-module/, modules/crow-pressure-test-module/ och modules/crow-ovk-module/ samt vid arbete med V-ritningar, DWG, don, aggregat, schakt, brandskyddsbeskrivning, EI 60, brandtätning, OVK-intervall, injustering, provtryckning eller läckflöden.
+  Tolka svenska ventilationshandlingar i CROW Platform och granska kod för CAD-lager, kanalsträngar, mängdning, luftflöden, OVK, brandisolering och täthetsprovning. Läs före ändringar i modules/crow-vent-module/, modules/crow-pressure-test-module/ och modules/crow-ovk-module/ samt vid arbete med V-ritningar, DWG, don, aggregat, schakt, mantelyta, täthetsklass, ATC, provomfattning, brandskyddsbeskrivning, EI 60, brandtätning, OVK-intervall, injustering, provtryckning eller läckflöden.
 ---
 
 # Ventilation i CROW Platform
@@ -94,6 +94,7 @@ Låt `KANAL 250` vara omatchad i kanalparsern. Sök stöd i ritningen innan du a
 Läs relevanta referenser före bedömning. Sökvägarna nedan utgår från den här filens mapp.
 
 - [OVK-regelverk](references/ovk-regelverk.md) — vid frågor om omfattning, behörighet, återkommande besiktning, tidsfrister, protokoll och intyg.
+- [Provtryckning och täthetsprovning](references/tathetsprovning.md) — vid provplan, mängdning, kalkyl, läckflödesberäkning, fältprotokoll och omprov.
 - [Brandisolering](references/brandisolering.md) — vid kravtolkning, EI-klass, tresidigt montage, genomföringar, kalkyl och egenkontroll.
 
 Läs följande filer från projektroten vid behov.
