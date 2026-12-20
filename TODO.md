@@ -1,5 +1,9 @@
 # Crow Roadmap
 
+> Aktuell prioritering finns i `docs/ROADMAP.md`. Listorna nedan är historik
+> från Sprint A och B och är inte avstämda mot koden; flera Sprint B-punkter
+> har paket i `src/` trots att de står som ogjorda.
+
 ## Sprint A — Foundation Release 0.5.0
 
 - [x] Constitution, Philosophy och Domain Handbook
