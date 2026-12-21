@@ -114,8 +114,29 @@ Kontaktstege per fastighet: jour → förvaltare → entreprenör, med nummer oc
 | Print | Trapphus-/pannrumsanslag + tunn pärm | Fullständig handling |
 | Säkerhetskritiska moment (stäng värme/vatten/ventilation/el) | **Obligatoriska** — konformanskontroll vägrar publicera utan dem | Referens |
 
-AI får utkasta lekmannaskiktet ur det fackmässiga (etablerade
-förslagsprincipen: AI föreslår, fackman granskar och publicerar). Misslyckad
+## Författarpipelinen: förfrågningsunderlaget är råvaran
+
+Författarkostnaden är tvåskiktsmodellens största risk — och lösningen ligger
+i att underlaget redan finns när projektet BÖRJAR. En förfrågan bär konsultens
+föreskrivna handlingar: teknisk beskrivning i AMA-struktur, rambeskrivningar,
+apparat- och funktionskrav. Pipelinen:
+
+1. **Importera** förfrågningsunderlagets tekniska beskrivning (PDF).
+2. **AI extraherar** det D&U-relevanta — system, komponenter, föreskrivna
+   produkter, skötsel- och funktionskrav — och **klassar mot AMA-koderna**,
+   som redan står i underlaget. Sorteringen är alltså deterministisk
+   ("givna regler och strukturer"): AI:n plockar och klassar, strukturen
+   (flikindelningen ur branschstandarden) följer av koden, inte av tycke.
+3. Ut kommer ett **D&U-skelett som förslag** (etablerade principen: AI
+   föreslår, fackman granskar) som sedan fylls på under entreprenaden —
+   relationshandlingar, injusteringsprotokoll, verkliga produktval där
+   beskrivningen angav "eller likvärdigt".
+
+Effekten: D&U-handlingen börjar byggas vid ANBUDET ur det konsulten
+föreskrivit, i stället för att panikproduceras veckan före slutbesiktning —
+och avvikelser mot föreskrivet blir synliga på köpet (beskrivningen säger X,
+relationen visar Y). Samma förslagsprincip för lekmannaskiktet: AI utkastar
+det ur fackinnehållet, fackman granskar och publicerar. Misslyckad
 AI-tolkning blockerar aldrig manuellt författande.
 
 ## Affären
@@ -139,7 +160,9 @@ AI-tolkning blockerar aldrig manuellt författande.
 3. **QR + publik lekmannavy** (läsbar utan inloggning; hotmodell för den
    publika ytan enligt ADR-014 först).
 4. **Fackmannavyn + dokumentarkivet** (pärmen digitaliserad och sökbar).
-5. **AI-utkast av lekmannaskiktet** ur fackinnehållet.
+5. **AI-import av förfrågningsunderlag** (extrahera + AMA-klassa →
+   D&U-skelett som förslag) och **AI-utkast av lekmannaskiktet** ur
+   fackinnehållet.
 6. **Projektkoll-exporten** + reviewBy-bevakningen.
 
 Steg 1–2 räcker för pilotfeedback från en styrelse. Allt efter 2 bygger på
