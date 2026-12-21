@@ -139,6 +139,43 @@ relationen visar Y). Samma förslagsprincip för lekmannaskiktet: AI utkastar
 det ur fackinnehållet, fackman granskar och publicerar. Misslyckad
 AI-tolkning blockerar aldrig manuellt författande.
 
+## Produktbiblioteket och retrofit-pipelinen
+
+Två insikter som tillsammans är modulens vallgrav:
+
+**Produktbiblioteket — fyll på en gång, återanvänd överallt.** Ett
+produktblad för ett FTX-aggregat är identiskt i varje projekt det sitter i.
+Biblioteket är därför ETT, delat över alla kunder och anläggningar, nycklat
+på branschens befintliga identiteter — RSK-nummer (VVS), E-nummer (el) —
+plus fabrikat/modell. AI extraherar skötselkrav, intervall och apparatdata
+ur bladet EN gång; varje anläggning refererar biblioteksposten i stället för
+att bära en egen kopia. Första handlingen är dyr, tionde är montering.
+Krav som följer:
+
+- **Versionering:** en levererad handling fryses som den levererades. När
+  leverantören reviderar ett produktblad blir det ett uppdateringsförslag på
+  berörda anläggningar, aldrig en tyst ändring av något som är utlämnat.
+- **Självmatning:** förfrågningsimporten (avsnittet ovan) och protokoll-/
+  mailpipelinerna nämner produkter — varje tolkning som identifierar en
+  produkt berikar biblioteket utan extra arbete.
+
+**Retrofit — konkurrenternas prisgolv, vår marginal.** Det dyra i befintliga
+system är att scanna in gamla underlag vid onboarding. Men merparten av en
+gammal pärm är produktblad som redan finns digitalt: pipelinen fotar sida
+för sida, AI identifierar "detta är produktblad för X" och länkar
+bibliotekets RENA exemplar i stället för att bevara den gula kopian. Det som
+faktiskt bevaras som scan är minoriteten — injusteringsprotokoll,
+relationshandlingar, intyg, det genuint unika. Samma dokumentpipeline-mönster
+som redan är byggt tre gånger (kvitton, protokoll, projektmail).
+
+Prissättningsdraget det öppnar: när digitaliseringen är konkurrentens
+konsulttimmar men vår marginalkostnad kan retrofiten GES BORT vid tecknad
+prenumeration ("vi digitaliserar er pärm utan kostnad när ni tecknar
+årsavtalet") — omöjligt att matcha för den som scannar för hand. Och varje
+uppäten pärm gör biblioteket fetare, så nästa retrofit blir ännu billigare:
+vallgraven växer av användningen, som leverantörshistoriken i Projektkolls
+ommatchning.
+
 ## Affären
 
 - **Beställare:** brf:er och fastighetsägare — samma kundbas som OVK;
@@ -162,8 +199,13 @@ AI-tolkning blockerar aldrig manuellt författande.
 4. **Fackmannavyn + dokumentarkivet** (pärmen digitaliserad och sökbar).
 5. **AI-import av förfrågningsunderlag** (extrahera + AMA-klassa →
    D&U-skelett som förslag) och **AI-utkast av lekmannaskiktet** ur
-   fackinnehållet.
-6. **Projektkoll-exporten** + reviewBy-bevakningen.
+   fackinnehållet. Produktbiblioteket börjar som enkel tabell redan i
+   steg 1 (RSK-/E-nummer, fabrikat, modell, länkat produktblad) — det är
+   datamodell, inte AI, och allt senare bygger på att det finns.
+6. **Retrofit-pipelinen** (fota pärmen → AI klassar → kända produktblad
+   länkas ur biblioteket, unika dokument bevaras som scan) — säljdraget
+   "gratis digitalisering vid prenumeration".
+7. **Projektkoll-exporten** + reviewBy-bevakningen.
 
 Steg 1–2 räcker för pilotfeedback från en styrelse. Allt efter 2 bygger på
 verklig användning, inte antaganden.
