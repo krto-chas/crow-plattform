@@ -29,6 +29,41 @@ SBA-/förvaltningsansvar. Brandskydd blir en egen instruktionskategori i
 modellen (branddörrar, brandgasspjäll, rökluckor, utrymningsvägar) med
 kontrollintervall som matar reviewBy-bevakningen.
 
+## Marknaden: stor, obearbetad, och varför den är tunn
+
+Marknaden är inte liten — den är obearbetad. SCB (fastighetstaxeringen
+2025): bostadsrättsföreningar är den största ägarkategorin bland
+hyreshusenheter med 1 970 mdkr i taxeringsvärde på **28 000
+taxeringsenheter**, och brf:er äger 41 % av lägenheterna i flerbostadshus.
+Bara HSB-sfären rymmer ca 4 100 föreningar med 35 000 förtroendevalda —
+varenda styrelse bär SBA-ansvaret och äger en pärm ingen hittar i. Varje hus
+har fått D&U levererat vid varje entreprenad: innehållet finns,
+användbarheten har aldrig producerats.
+
+Tre strukturella skäl till att segmentet ändå är obearbetat — tillika
+riskerna:
+
+1. **Fel säljare.** De som har innehållet (entreprenörerna) ser D&U som en
+   kostnad att bli av med vid slutbesiktning. pbdab/SDF säljer verktyg för
+   att producera pärmen billigare — ingen har incitament att göra den läsbar
+   efteråt.
+2. **Fel köparstorlek.** Stora ägare betjänas av förvaltningssystemen
+   (DeDU, Planima m.fl.) med egen driftpersonal. Brf-segmentet är för
+   småskaligt för de systemen och olönsamt för konsulter: 28 000 köpare med
+   små biljetter bär inte traditionell försäljning.
+3. **Produktionskostnaden.** Manuellt skrivna lekmannainstruktioner och
+   handscannade pärmar har aldrig burit sitt pris. Det är variabeln AI just
+   ändrade — och ingen har hunnit bygga om affären runt det.
+
+Ärlig baksida: tunn marknad betyder obevisad betalningsvilja. Styrelser är
+frivilliga, beslutar långsamt och byts ut — säljcykeln per förening är seg.
+Svaret är distributionen: ingen kallförsäljning mot 28 000 föreningar, utan
+försäljning till dem vi redan står i fläktrummet hos (OVK vart 3:e/6:e år +
+SBA tvingar fram kontakten). Räkneexempel: 50 föreningar à 10 000 kr/år i
+prenumeration = 0,5 Mkr återkommande med nära noll marginalkostnad — 0,2 %
+penetration av 28 000 kandidater. Piloten hos LIA-handledarens brf testar
+betalningsviljan gratis.
+
 ## Branschstandarden ger fackmannaskiktet gratis struktur
 
 Svensk Byggtjänsts handbok om D&U-instruktioner sätter branschstandarden:
@@ -228,3 +263,8 @@ inte ut folk.
 - SDF (sdfab.se, Funktioner → Manualer) — DU-modul i branschaffärssystem;
   flikmallar, rutinlistor, PDF/pärm/USB; entreprenören är användaren,
   slutläsaren beskrivs inte.
+- SCB: Fastighetstaxeringar 2025 (statistiknyhet 2026-02-19, brf största
+  ägarkategorin, 28 000 taxeringsenheter, 1 970 mdkr) och Bostadsbeståndet
+  2025-12-31 (brf äger 41 % av lägenheterna i flerbostadshus); HSB,
+  Sveriges bostadsrättsbarometer 2026 (ca 4 100 föreningar, 35 000
+  förtroendevalda i HSB-sfären).
