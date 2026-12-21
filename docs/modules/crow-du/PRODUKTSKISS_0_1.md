@@ -245,6 +245,56 @@ ommatchning.
 Steg 1–2 räcker för pilotfeedback från en styrelse. Allt efter 2 bygger på
 verklig användning, inte antaganden.
 
+## Öppna perspektiv inför byggbeslutet
+
+Spånlista från idéfasen (2026-12-21) — inget av detta är beslutat, men varje
+punkt ska ha ett medvetet svar innan byggstart. I fallande allvarlighetsgrad:
+
+1. **Ansvarsfrågan.** Den som publicerar "stäng av vattnet så här" är
+   instruktionsutgivare, inte entreprenör — ett annat ansvar än
+   AB 04/ABT 06-världen, och entreprenadförsäkringen täcker knappast
+   publikations-/rådgivningsfel (konsultansvarsförsäkring behöver utredas).
+   Produktkonsekvenser: en **farlighetsgräns** i lekmannaskiktet (moment en
+   lekman aldrig instrueras till — gas, el bortom huvudbrytaren — där
+   instruktionen är "rör inte, ring"); avtalsvillkor att instruktionen
+   gäller anläggningen som den var vid senaste genomgången (ombyggnad utan
+   avisering är kundens avvikelse); spårbar granskning (vem godkände, när)
+   som juridisk sköld för AI-utkasten.
+2. **Instruktionerna är i sig en angreppsyta.** En publik vy som berättar
+   hur ett hus stängs av är också en sabotagemanual. Fysisk QR-placering är
+   en behörighetsmodell: dekalen i låsta utrymmen (UC, fläktrum) får säga
+   mer än trapphusanslaget; inget ska vara googlebart (tokens omöjliga att
+   räkna upp). Kontaktstegen är personuppgifter på en oautentiserad yta —
+   GDPR in i hotmodellen, inte bara enumeration/rate limiting. Att
+   produkten är byggd av en IT-säkerhetsmänniska är samtidigt ett
+   säljargument konkurrenterna saknar.
+3. **Vems är husets handling?** Huset har fler discipliner än vent; när
+   el-entreprenören byter central blir handlingen delvis inaktuell.
+   Strategiskt vägval: ventilationsentreprenörens D&U, eller FASTIGHETENS
+   D&U-värd dit andra entreprenörer bjuds in att lägga sina delar (gratis
+   innehållsproducenter, växande inlåsning — men kräver behörighet per
+   disciplin och gör oss till plattform)? Medvetet beslut, inte glidning.
+4. **Förvaltarna — kanal eller konkurrent?** SBC/HSB teknisk förvaltning
+   sitter redan vid styrelsens bord. White label till förvaltare skalar
+   förbi den sega styrelseförsäljningen; OVK-kanalen är rätt för piloten,
+   men svaret på "28 000 föreningar, seg säljcykel" heter sannolikt
+   partner, inte egen säljkår.
+5. **Exit-garantin som säljargument.** Styrelser är brända av inlåsning:
+   "ni äger er handling — fullständig PDF-export när som helst, även om ni
+   lämnar oss" kostar inget (print är redan förstklassig) och avväpnar
+   köpbeslutets största invändning. På prislistan, inte i finstilta.
+6. **Två onämnda segment.** *Nyproduktion:* byggherrar köper redan
+   "bopärmar" per lägenhet — bevisad betalningsvilja för lekmannaskiktet en
+   nivå ner (säkringar, vattenlås, spiskåpefilter; en QR per lägenhet,
+   samma datamodell). *Försäkringar:* vattenskador kostar bolagen miljarder
+   och skadeförebyggande dokumentation är deras språk — långskott som
+   partner, gratis som säljargument mot styrelsen redan nu.
+7. **Sekvenseringen.** Detta är produkt fem i kön (Projektkoll-releasen,
+   OVK 1.0, plattformen, mailroom). Byggstart är ett separat beslut
+   (ADR-014) och det enda före OVK 1.0 är piloten som inte kostar kod:
+   fråga pilotstyrelsen om pris och visa en handgjord lekmanna-PDF för ETT
+   hus. Säger de ja är resten värt att bygga.
+
 ## Medvetet utanför (ADR-014 Out of scope)
 
 Felanmälan/ärenden, ronderingar, full förvaltning (DeDU/Planima-territorium),
