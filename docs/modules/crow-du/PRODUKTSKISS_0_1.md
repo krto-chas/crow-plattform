@@ -1,0 +1,165 @@
+# crow.du — Drift- och skötselinstruktioner i två skikt — produktskiss 0.1
+
+Status: idéskiss som underlag för beslut. Arkitekturen är låst i
+`docs/adr/ADR-014-du-module-two-layer-operating-instructions.md`; det här
+dokumentet skissar produkt, datamodell och MVP-snitt. Inget är byggt.
+
+## Problemet, konkret
+
+- **Åre 720:** en pärm med osorterat papper — rätt dokument går inte att
+  hitta när något händer.
+- **Brf-styrelsen** (verklig observation): ingen i styrelsen vet hur man
+  stänger av värmen, vattnet eller ventilationen, eller när ett fel kan vänta
+  till imorgon respektive kräver jour nu.
+- **Befintliga tjänster** är byggda för tekniker. Lekmannaskiktet — den som
+  faktiskt står i pannrummet klockan 02 — saknas som produkt. Det är luckan.
+
+## Regelverket driver efterfrågan
+
+Kravet är inte påhittat: Boverket (PBL-kunskapsbanken, Brandskyddsreglerna →
+Drift- och underhåll) slår fast att drift- och underhållsinstruktioner ska
+upprättas så att byggnaden under drift uppfyller byggreglernas krav på
+brandskydd — brandskyddsreglerna preciserar PBL:s tekniska egenskapskrav om
+säkerhet vid brand. Därtill förväntas ägare och nyttjanderättshavare bedriva
+systematiskt brandskyddsarbete (SBA) enligt lagen om skydd mot olyckor — och
+i en brf är det STYRELSEN som bär det ansvaret, oftast utan något alls att
+luta sig mot. Lekmannaskiktet är alltså inte bara bekvämt: det är precis det
+underlag en styrelse behöver för att överhuvudtaget kunna ta sitt
+SBA-/förvaltningsansvar. Brandskydd blir en egen instruktionskategori i
+modellen (branddörrar, brandgasspjäll, rökluckor, utrymningsvägar) med
+kontrollintervall som matar reviewBy-bevakningen.
+
+## Branschstandarden ger fackmannaskiktet gratis struktur
+
+Svensk Byggtjänsts handbok om D&U-instruktioner sätter branschstandarden:
+numrerad flikstruktur per disciplin (bygg, rör, luft, el, styr) med tre
+grupper per disciplin — 1 Orientering (om instruktionen, översikter,
+säkerhet, drift/funktion), 2 Förteckningar (kontakter, skötselrutiner,
+utrustning, ventiler/spjäll), 3 Dokument (protokoll, produktblad,
+ritningar/scheman). Leverans digitalt som låsta PDF:er med entydiga namn,
+produktdokument under AMA-koder, ansvar enligt AB 04/ABT 06.
+
+Två slutsatser för `crow.du`:
+
+1. **Fackmannaskiktet renderar MOT denna struktur.** Då är handlingen
+   upphandlingsbar och besiktningsbar som kontraktsleverabel — ingen kund ska
+   behöva välja mellan "följer branschstandard" och "är användbar".
+   Datamodellen (system → komponent → instruktion + dokumentreferenser)
+   mappar rakt på flikgrupperna; strukturen är en exportvy, inte modellen.
+2. **Standarden bekräftar luckan uttryckligen:** boken förutsätter utbildad
+   driftpersonal och "behöver inte lära ut förvaltning". Dess enda eftergift
+   åt akutläget är en "läsanvisning" — det personalen måste kunna i ett
+   nödläge utan tillgång till dokumentet. Lekmannaskiktet är den
+   läsanvisningen industrialiserad: strukturerad, bildsatt, QR-nåbar vid
+   komponenten och skriven för någon som ALDRIG fått muntlig överlämning.
+
+## Konkurrenslandskapet
+
+Den tjänst branschen faktiskt använder (de som använder någon) är
+Produktblad Direkt AB (pbdab.nu): ett program där ENTREPRENÖREN producerar
+pärmen — driftkort, underhållsbeskrivningar, checklistor, komponent-
+förteckningar, protokoll (provtryckning, injustering, luftflöden) — som
+papper/PDF, med ett digitalt läge som i praktiken är en sökfunktion med
+nedladdningsbar produktdokumentation. Målgruppen är installatören som ska
+LÄMNA ÖVER en pärm, inte människan som ska ANVÄNDA den. Det bekräftar luckan
+från två håll: dokumentcentrerat i stället för anläggningscentrerat (ADR-012
+ger oss byggnadsobjekten), och inget lekmannaskikt alls. Samma mönster hos SDF
+(sdfab.se, modul i deras branschaffärssystem för kyla/VVS/vent): pärmmetafor
+med flikar och mallar (15/20 flikar), driftkort, komponent- och rutinlistor,
+PDF-utskrift till pärm/USB — målgruppen är entreprenören som LEVERERAR
+manualen; slutanvändaren (förvaltare, boende, styrelse) beskrivs inte alls,
+och varken QR eller mobilanpassning nämns. Två etablerade aktörer, samma
+blinda fläck. pbdab:s/SDF:s dokumentproduktion är dessutom det `crow.du`
+INTE ska tävla med i första steget — fackhandlingen finns ofta redan; det
+osålda är att göra den användbar vid komponenten och begriplig för styrelsen.
+
+## Produktidén i en mening
+
+Samma anläggningsdata, två vyer: den fackmässiga D&U-handlingen för tekniker
+bakom inloggning, och en lekmannavy — skanna QR-dekalen vid aggregatet och få
+"gör så här, gör INTE så här, ring nu / ring imorgon" — utan inloggning, plus
+tryckbara PDF:er av båda (pärmen dör aldrig; den osökbara pärmen ska dö).
+
+## Datamodell (skiss)
+
+Instruktioner hänger på byggnadsgrafens objekt (ADR-012), aldrig som lösa
+dokument:
+
+```
+Fastighet (kundnivå, delas med OVK-modulen)
+└── Byggnad
+    └── TeknisktSystem  (värme, tappvatten, ventilation, el, avlopp …)
+        └── Komponent   (aggregat LA01, UC-1, huvudavstängning vatten …)
+            ├── Instruktion
+            │   ├── professional   (fackmässigt innehåll: handlingsreferenser,
+            │   │                   apparatdata, injusteringsvärden, intervall)
+            │   └── layman         (steg-för-steg med foton, gör/gör-inte,
+            │   │                   ring-nu/ring-imorgon, max läsnivå lekman)
+            │   └── reviewBy       (bäst-före-datum: inaktuell publicerad
+            │                       instruktion vid en QR är värre än papper)
+            ├── QR-dekal           (token → lekmannavyn, OVK-modulens
+            │                       QR/checksummemönster återanvänds)
+            └── Dokumentreferenser (relationshandlingar, protokoll — arkivet
+                                    som idag ligger i pärmen, nu sökbart)
+Kontaktstege per fastighet: jour → förvaltare → entreprenör, med nummer och
+"när ringer man vem" — lekmannavyns viktigaste enskilda innehåll.
+```
+
+## De två vyerna
+
+| | Lekman | Fackman |
+|---|---|---|
+| Åtkomst | QR-skanning, ingen inloggning | Backbone-auth (ADR-011) |
+| Innehåll | Steg-för-steg, foton, stora knappar, kontaktstege, enkel felsökning ("låter det så här → …") | Komplett D&U: AMA-struktur, apparatlistor, injusteringsprotokoll, relationshandlingar |
+| Print | Trapphus-/pannrumsanslag + tunn pärm | Fullständig handling |
+| Säkerhetskritiska moment (stäng värme/vatten/ventilation/el) | **Obligatoriska** — konformanskontroll vägrar publicera utan dem | Referens |
+
+AI får utkasta lekmannaskiktet ur det fackmässiga (etablerade
+förslagsprincipen: AI föreslår, fackman granskar och publicerar). Misslyckad
+AI-tolkning blockerar aldrig manuellt författande.
+
+## Affären
+
+- **Beställare:** brf:er och fastighetsägare — samma kundbas som OVK;
+  OVK-besöket är säljtillfället.
+- **Intäkt:** upprättande (projektleverabel) + årlig genomgång
+  (prenumeration; reviewBy-datumen driver den naturligt).
+- **Projektkoll-gränsen:** publicerad handling exporteras som dokument till
+  det levererande projektet; fakturering och prenumeration bor i Projektkoll.
+  Envägs, tunt.
+- **Pilotkandidater:** LIA-handledarens brf (styrelseperspektivet på riktigt)
+  och Åre 720/LA01 (pärmen som ska ersättas; ombyggnaden ger färskt underlag).
+
+## MVP-snitt (förslag, i ordning)
+
+1. **Datamodell + författarvy** för EN fastighet: system, komponenter,
+   instruktioner i två skikt, kontaktstege. Ingen AI, ingen QR.
+2. **Lekmanna-PDF:n** — anslaget och den tunna pärmen. Print före app:
+   värdet går att sälja och testa hos piloten utan inloggningar.
+3. **QR + publik lekmannavy** (läsbar utan inloggning; hotmodell för den
+   publika ytan enligt ADR-014 först).
+4. **Fackmannavyn + dokumentarkivet** (pärmen digitaliserad och sökbar).
+5. **AI-utkast av lekmannaskiktet** ur fackinnehållet.
+6. **Projektkoll-exporten** + reviewBy-bevakningen.
+
+Steg 1–2 räcker för pilotfeedback från en styrelse. Allt efter 2 bygger på
+verklig användning, inte antaganden.
+
+## Medvetet utanför (ADR-014 Out of scope)
+
+Felanmälan/ärenden, ronderingar, full förvaltning (DeDU/Planima-territorium),
+sensorer/BMS/DUC, larm. `crow.du` dokumenterar hur man agerar — den skickar
+inte ut folk.
+
+## Källor
+
+- Boverket, PBL-kunskapsbanken: Brandskyddsreglerna → Drift- och underhåll
+  (D&U-instruktioner ska upprättas så att brandskyddskraven uppfylls under
+  drift; preciserar PBL:s tekniska egenskapskrav).
+- Svensk Byggtjänst: *Drift- och underhållsinstruktioner* (provläskapitel,
+  byggtjanst.se) — flikstruktur, leveransform, AB 04/ABT 06, läsanvisning.
+- Produktblad Direkt AB (pbdab.nu) — den etablerade tjänsten; entreprenörs-
+  verktyg för pärmproduktion, inget lekmannaskikt.
+- SDF (sdfab.se, Funktioner → Manualer) — DU-modul i branschaffärssystem;
+  flikmallar, rutinlistor, PDF/pärm/USB; entreprenören är användaren,
+  slutläsaren beskrivs inte.
