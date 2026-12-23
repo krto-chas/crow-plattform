@@ -99,6 +99,40 @@ månadsförvaltning) och produkten är samma sak i två faser:
   säkerhetsprofilen (CF Access-mönstret, instansisolering) är ett
   säljargument som ska synas i materialet.
 
+## Säkerhet som produktegenskap (tillagt 2026-12-23)
+
+Säkerheten är ett säljargument (grundarens IT-säkerhetsprofil +
+NIS2-trycket på kundernas kunder) — men bara om löftena är exakta.
+Prioriterad hierarki, viktigast först:
+
+1. **Kuvertkryptering av integrationsnycklar.** Det farligaste som lagras
+   är kundens Graph-tokens och bokföringsnycklar — applikationskrypterade
+   (AES-GCM/libsodium) med nyckel utanför databasen, per instans: en
+   databasläcka får inte bli en brevlådeläcka. Billig att bygga, köper
+   mest.
+2. **Instans per kund som bärande garanti.** Egen databas + egen container
+   per kund — begripligare och starkare för köparen än kryptoflaggor.
+   Redan vald arkitektur.
+3. **Disk- och backupkryptering.** Krypterade volymer + krypterade
+   backuper (PBS inbyggt; pg_dump genom age) med återläsningstest.
+   Standardhygien — görs, säljs lågmält.
+4. **INTE fullständig applikationskryptering av affärsdata** — den dödar
+   sökbarhet, matchning och AI-tolkning (produktens värde är att läsa
+   datan) och hotet täcks av 1–3. Kund som kräver det får motiveringen,
+   inte ett ja som gör produkten obrukbar.
+5. **AI-dataflödet deklareras öppet:** kunddata går till Anthropic-API:et
+   för tolkning; villkor (ej träning, retention) citeras ur gällande
+   avtal — verifieras före säljmaterial, aldrig ur minnet.
+
+**Säkerhetsdeklarationen** som säljartefakt: en sida per kund —
+isoleringsmodell, kryptering (1–3), åtkomstmodell (CF Access-mönstret),
+backup/återläsning, AI-dataflöde, incidenthantering. D&U-tänket
+applicerat på säkerhet: lekmannaläsbar framsida, fackmässig bakom.
+Befintlig grund att peka på: JWT-verifierande middleware på varje route,
+timing-säkra intagsnycklar, central lagringsnamnsvalidering,
+hemlighetshygien verifierad i git-historiken (säkerhetsgenomgången
+2026-12-22 i Projektkolls ROADMAP).
+
 ## Avgränsningar
 
 - Ingen autosändning av mail (utkast-principen är absolut).
