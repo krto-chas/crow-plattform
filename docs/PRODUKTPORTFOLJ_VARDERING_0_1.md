@@ -89,6 +89,22 @@ digitala engångsköp (2–5 tkr, webshop). Löjligt litet mot övriga — men
 100 % passivt, byggt ur innehåll som redan finns, och branschen köper
 bevisligen mallar dyrt (jfr Byggtjänst).
 
+## Paraplyet: AI-kontoret (tillagt 2026-12-23)
+
+Portföljens delar är inte separata produkter utan ETT erbjudande:
+**AI-kontoret** = Projektkoll utan bokföringskopplingen, sålt till små
+installations-/hantverksföretag med bokföringsadaptrar (BL, Fortnox,
+Visma) som addons — mailroom är motorn, Projektkoll stommen, D&U/OVK
+vertikala moduler ovanpå. Arkitekturen förutsåg det: "bokföringen är en
+utbytbar nedströmsmodul" är produkttesen. Två faser: konsultpaketet
+("AI-kontoret installerat", 30–60 tkr + månadsförvaltning, 3–5
+pilotkunder) finansierar produktifieringen; abonnemanget (1 500–2 500
+kr/mån + adaptrar) tar över som skalbar intäkt. Full skiss:
+`docs/modules/ai-kontoret/PRODUKTSKISS_0_1.md`. Detta justerar
+rekommendationen: kalkylatorn och OVK-appen förblir de första PASSIVA
+intäkterna, men AI-kontoret är det samlade tillgångsvärdet och namnet
+utåt.
+
 ## Spår som tjänar pengar men kräver Stoffe (fel sorts intäkt för målet)
 
 Dokumenterade för att de delar kundbas och säljtillfällen med portföljen —
@@ -101,10 +117,10 @@ inte för att de är passiva:
   prenumeration. Djupaste vallgraven i hela listan; ger SecAssess ett
   verkligt användningsfall; gifter sig med OVK-besöket. Kräver
   fältnärvaro.
-- **"AI-kontoret för installationsfirman."** Det egna systemet som
-  paketerad konsulttjänst (uppsättning 30–60 tkr + månadsförvaltning) —
-  snabbaste faktiska kassaflödet, säljbart omgående, men säljer tid. Varje
-  kund matar dock Projektkoll-licensspåret.
+- **"AI-kontoret installerat" (fas 1 av paraplyet ovan).** Paketerad
+  konsulttjänst (uppsättning 30–60 tkr + månadsförvaltning) — snabbaste
+  faktiska kassaflödet, säljbart omgående; varje installation
+  standardiserar en bit av produkten och kunden blir referens.
 - **Energieffektivisering som entreprenad.** Sexsiffrigt per affär,
   kalkylatorn (#2) som säljmaskin — men det är entreprenadintäkt, inte
   licens.

@@ -1,0 +1,108 @@
+# AI-kontoret — produktskiss 0.1
+
+Status: idéskiss (Stoffe + Claude, 2026-12-23). Inget byggbeslut; byggstart
+är ett separat beslut och inget här får störa Projektkoll-releasen eller
+OVK 1.0.
+
+## Tesen
+
+AI-kontoret är **Projektkoll utan bokföringskopplingen**, sålt som
+plattform till små installations- och hantverksföretag — med
+bokföringsadaptrar (BL, Fortnox, Visma) som addons. Arkitekturen röstade
+för detta för länge sedan: Projektkolls grundfilosofi är ordagrant
+*"Projektkoll äger verksamheten och godkännandet; bokföringen är en
+utbytbar nedströmsmodul"*, och adapter-sömmen finns redan i koden
+(mappningslagret framför BL-klienten). Produktifieringen är paketering,
+inte omskrivning.
+
+Viktig insikt för portföljen: AI-kontoret är inte ETT av spåren — det är
+**paraplyet som säljer summan**. mailroom är motorn, Projektkoll stommen,
+adaptrarna addons, D&U/OVK vertikala moduler ovanpå.
+
+## Förmågorna — läge och vässning
+
+Grunderna finns i flera punkter men ingen är komplett som PRODUKT
+(Stoffe 2026-12-23: "utvecklingspotential i alla punkter"). Per förmåga:
+
+1. **Läsa, tolka, sortera mail** — ✅ grund: mailroom (klassificering som
+   i drift bedömts "slående exakt"), projektmatchning, ÄTA-vakten.
+   Vässning till produkt: kundkonfigurerbara kategorier (inte hårdkodade),
+   inlärning av kundens egna mönster, flerbrevlådestöd, robust
+   Graph-onboarding (app-registrering, admin-consent) som guidat flöde.
+2. **Svara på mail** — 🆕 enda genuint nya förmågan. Säker form:
+   **AI skapar UTKAST i kundens Outlook (Graph), människan trycker
+   skicka** — aldrig autosänt. Samma förslagsprincip som allt annat;
+   skillnaden mellan säljbar produkt och skadeståndsrisk. Utkastet byggs
+   ur projektkontexten (konversationsloggen) så svaret kan referera
+   offert, tidplan, ÄTA-läge.
+3. **Läsa, förstå och LÄRA SIG företagets dokument** — 🔶 grund: intag +
+   AI-tolkning (fakturor, kvitton, protokoll, mail). Vässning: kundens
+   egen kunskapsbas — produktbiblioteks-tänket från crow.du generaliserat
+   (mallar, prislistor, standardtexter, tidigare offerter som
+   referensmaterial), där varje tolkning både läser ur och skriver till
+   basen så systemet blir bättre av användning (Macro-benchmarkens
+   delade minne).
+4. **Arbeta med uppsatta mallar** — 🔶 grund: KMA-mallarna. Vässning:
+   mallmotor som kundens egna dokumentmallar (offert, egenkontroll,
+   arbetsorder, intyg) laddas in i och fylls av AI med granskningssteg.
+5. **Ta fram offerter och underlag (typ EFS)** — 🔶 designad, obyggd:
+   offertmodulen (kravsatt via Zimla/Studioworks-benchmarkarna: BankID-
+   signering, glömda kostnader-kalkylen, pipeline ur mailflödet).
+6. **Läsa förfrågningsunderlag och prissätta delar** — 🔶 designad,
+   obyggd: AMA-pipelinen ur crow.du-skissen (AI extraherar + klassar mot
+   AMA-koderna som redan står i underlaget; deterministisk sortering) +
+   prislistetrappan. Detta är den förmåga som är svårast att kopiera —
+   den kräver branschkunskapen.
+7. **Notifikationer: frister, händelser** — ✅ grund: bevakningar,
+   Idag-listan, olästflaggor, ÄTA-vakten. Vässning: push/daglig brief
+   utanför appen (mail/notis), kundkonfigurerbara trösklar.
+
+## Affärsmodellen
+
+- **Kärnabonnemang:** intag + tolkning + sortering + bevakning + offert,
+  per företag/månad. Ankare: Zimla 1 999 kr/mån för enbart kalkyl/offert;
+  Macro 40 USD/plats/mån med AI-kredit inbakad. Rimligt spann 1 500–2 500
+  kr/mån + ev. per användare.
+- **Addons: bokföringsadaptrar.** BL finns (reverse-engineerad kunskap
+  ingen konkurrent har). Fortnox och Visma är API-arbete — och **Fortnox
+  integrationsmarknadsplats är distribution i sig**; varje adapter är
+  också ett partnerskapssamtal (BL/Lundify-spåret från
+  portföljvärderingen).
+- **Positionering mot drakarna och Macro-klassen:** vertikal
+  (installations-/hantverksbranschen), svensk bokföringskoppling,
+  AMA-/förfrågningsförståelse — det horisontella spelare inte bygger.
+
+## Två faser: konsult → produkt
+
+Konsultpaketet ("AI-kontoret installerat", 30–60 tkr uppsättning +
+månadsförvaltning) och produkten är samma sak i två faser:
+
+1. **Fas 1 (säljbar omgående):** 3–5 pilotkunder betalar uppsättning;
+   varje installation standardiserar en bit (Graph-onboarding,
+   kategorikonfig, mallimport). Konsultintäkten finansierar
+   produktifieringen; kunderna blir referenser.
+2. **Fas 2:** standardiserade delar blir självbetjäning; abonnemanget tar
+   över som intäkt. Instans-per-kund (container + databas per kund på
+   befintlig infra) — kunskaps- och maildata ska aldrig samsas mellan
+   kunder.
+
+## Kostnadsdrivarna (ärligheten)
+
+- **Onboardingen, inte AI:n:** Microsoft 365-koppling per kund
+  (app-registrering, admin-consent), mallimport, instansuppsättning.
+  Fas 1 finns för att nöta ner exakt detta.
+- **Support:** mailtolkningsfel är kundens vardag — förslagprincipen
+  (allt granskas, inget tystas) är stötdämparen, men förväntningsstyrning
+  ingår i säljet.
+- **Avtalspaketet** (gemensamt med portföljvärderingen): licens, SLA,
+  PUB-avtal, ansvarsförsäkring. AI-kontoret hanterar kundens AFFÄRSDATA —
+  säkerhetsprofilen (CF Access-mönstret, instansisolering) är ett
+  säljargument som ska synas i materialet.
+
+## Avgränsningar
+
+- Ingen autosändning av mail (utkast-principen är absolut).
+- Ingen egen bokföring — adaptrarna skickar till kundens system; momsen
+  och verifikaten är bokföringsprogrammets ansvar.
+- Byggstart efter Projektkoll-releasen och OVK 1.0; offertmodulen byggs
+  ändå för eget bruk i januari och blir produktens förmåga 5–6 på köpet.
