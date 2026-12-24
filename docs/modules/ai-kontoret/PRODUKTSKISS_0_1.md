@@ -56,6 +56,11 @@ Grunderna finns i flera punkter men ingen är komplett som PRODUKT
 7. **Notifikationer: frister, händelser** — ✅ grund: bevakningar,
    Idag-listan, olästflaggor, ÄTA-vakten. Vässning: push/daglig brief
    utanför appen (mail/notis), kundkonfigurerbara trösklar.
+8. **Kalenderförslag ur mail** (tillagd 2026-12-24) — ✅ byggd i
+   mailroom: konkreta mötes-/besökstider blir preliminära [Förslag]-
+   händelser i Outlook-kalendern (behåll = bekräfta, radera = avböj);
+   datum gissas aldrig, inbjudningar hoppas över. Vässning till
+   produkt: per-kund-kalendrar och konfigurerbara triggerord.
 
 ## Affärsmodellen
 
@@ -71,6 +76,34 @@ Grunderna finns i flera punkter men ingen är komplett som PRODUKT
 - **Positionering mot drakarna och Macro-klassen:** vertikal
   (installations-/hantverksbranschen), svensk bokföringskoppling,
   AMA-/förfrågningsförståelse — det horisontella spelare inte bygger.
+
+## Konkurrensbild och validering: Yesper (yesper.ai, sedd 2026-12-24)
+
+AI-anbudsstöd för svensk bygg som köper Meta-annonser: deras publika
+exempelsida visar en mängdavstämning — MF jämförd mot ritningar och
+typsektion, "9 av 11 poster inom 2 %", jordschakt 23,7 % och ledningsbädd
+19,7 % ÖVER förteckningen — med uppföljningar som "Skriv frågorna till
+beställaren" och "Prissätt mängderna i Excel".
+
+Tre slutsatser:
+
+1. **Kategorin valideras.** AI på förfrågningsunderlag för svensk bygg
+   marknadsförs nu aktivt — tesen bekräftad, timing rätt ("här är vi
+   något på spåret", Stoffe 2026-12-24).
+2. **De löser en annan bit och slutar där AI-kontoret börjar.** Yesper
+   gör mängdavstämning på RITNINGAR (mät-/bildproblem, anläggning i
+   exemplet); vår pipeline är AMA-TEXTklassning och prissättning ur
+   beskrivningen, för installation. Deras flöde slutar i "prissätt i
+   Excel" — inget system bakom kalkylen. AI-kontoret äger allt efter den
+   punkten: offert, signering, projekt, tid, fakturering, bokföring.
+   Kollisionsrisk närtid: låg. Bevakas om de breddar till installation.
+3. **Demoformen är punkten att ta efter:** en publik "prova"-sida som
+   visar ett FÄRDIGT resultat med verkliga avvikelser flaggade — inget
+   konto, ingen video, bara beviset. Passar kalkylatorn ("så här mycket
+   sparar fläktbytet"), OVK-appen (exempelprotokoll) och AI-kontoret
+   (en exempelinkorg sorterad). Deras avvikelselogik bekräftar också
+   att AVVIKELSEDETEKTERING ("beskrivningen säger X, verkligheten visar
+   Y") är det som säljer, inte tolkningen i sig.
 
 ## Två faser: konsult → produkt
 
