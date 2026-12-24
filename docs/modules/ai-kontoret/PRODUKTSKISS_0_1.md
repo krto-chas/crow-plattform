@@ -66,8 +66,20 @@ Grunderna finns i flera punkter men ingen är komplett som PRODUKT
 
 - **Kärnabonnemang:** intag + tolkning + sortering + bevakning + offert,
   per företag/månad. Ankare: Zimla 1 999 kr/mån för enbart kalkyl/offert;
-  Macro 40 USD/plats/mån med AI-kredit inbakad. Rimligt spann 1 500–2 500
-  kr/mån + ev. per användare.
+  Macro 40 USD/plats/mån med AI-kredit inbakad; Marytale (sedd 2026-12-24)
+  2 495 kr/mån för enbart MARKNADSFÖRINGSSKALET (hemsida, svarsautomatik,
+  omdömen, kampanjer) mot samma målgrupp via Meta-annonser — bär skalet
+  2 495 bär motorn minst det. Spann 1 500–2 500 kr/mån är försiktigt.
+- **Paketeringslärdom (Marytale):** "allt i ett system, ingen bindningstid,
+  30 dagars nöjd-garanti" — friktionen är fienden, inte priset. Målgruppen
+  är bränd på avtalssäljare; ingen bindningstid + garanti är billiga
+  löften när produkten levererar och avväpnar skepsisen före prisfrågan.
+  Adopteras för AI-kontoret.
+- **Kanalen är validerad av andras annonsbudgetar:** målgruppen nås
+  bevisligen via Meta/Reels (Marytale, Zimla, Yesper annonserar alla där);
+  demoformen är Yespers publika exempelsida. Marytale är komplement, inte
+  konkurrent — de äger före förfrågan (leads, omdömen), AI-kontoret allt
+  efter; deras lead landar i vår inkorg (integrationskandidat).
 - **Addons: bokföringsadaptrar.** BL finns (reverse-engineerad kunskap
   ingen konkurrent har). Fortnox och Visma är API-arbete — och **Fortnox
   integrationsmarknadsplats är distribution i sig**; varje adapter är
