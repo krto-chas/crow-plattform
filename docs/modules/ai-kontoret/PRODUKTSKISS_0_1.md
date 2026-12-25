@@ -76,7 +76,8 @@ Grunderna finns i flera punkter men ingen är komplett som PRODUKT
   löften när produkten levererar och avväpnar skepsisen före prisfrågan.
   Adopteras för AI-kontoret.
 - **Kanalen är validerad av andras annonsbudgetar:** målgruppen nås
-  bevisligen via Meta/Reels (Marytale, Zimla, Yesper annonserar alla där);
+  bevisligen via Meta/Reels (Marytale, Zimla, Yesper och Vyer annonserar
+  alla där — fem fynd på samma kanal inräknat Macro);
   demoformen är Yespers publika exempelsida. Marytale är komplement, inte
   konkurrent — de äger före förfrågan (leads, omdömen), AI-kontoret allt
   efter; deras lead landar i vår inkorg (integrationskandidat).
@@ -168,6 +169,22 @@ Prioriterad hierarki, viktigast först:
 5. **AI-dataflödet deklareras öppet:** kunddata går till Anthropic-API:et
    för tolkning; villkor (ej träning, retention) citeras ur gällande
    avtal — verifieras före säljmaterial, aldrig ur minnet.
+
+6. **MCP-yta som produktegenskap (Vyer-lärdomen, sedd 2026-12-25).** Vyer
+   (vyer.com, digital fastighetstvilling) marknadsför "koppla din egen AI
+   — ChatGPT, Claude, Copilot, Gemini — via MCP, med organisationens
+   behörigheter" som annonserad funktion: första svenska vertikalexemplet.
+   För AI-kontoret är instans-per-kund-arkitekturen (punkt 2) en naturlig
+   MCP-värd: kundens egen AI mot kundens egen instans, behörigheter ur
+   samma modell som UI:t. Inte MVP — men designa API-lagret så att en
+   MCP-yta kan läggas på utan ombyggnad, och notera att Vyers formulering
+   visar att det går att SÄLJA, inte bara bygga.
+
+Vyer bekräftar också att granskningsgrinden ("inget ändras förrän
+användaren godkänner") numera är branschhygien snarare än differentiator —
+samma princip som Projektkolls mänskliga grind och punkt 4:s motivering.
+Skriv in den i säljmaterialet som självklarhet; sälj på det andra inte
+har: bokföringsadaptrarna, AMA-förståelsen och säkerhetsdeklarationen.
 
 **Säkerhetsdeklarationen** som säljartefakt: en sida per kund —
 isoleringsmodell, kryptering (1–3), åtkomstmodell (CF Access-mönstret),
