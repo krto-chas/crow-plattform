@@ -20,6 +20,21 @@ Sprint A closes only when the following foundation is stable:
 
 No future language or intelligence module may introduce a new dependency from Backbone to a domain module.
 
+## Operating and maintenance instructions — D&U
+
+**Planned module:** `crow.du`
+
+**Status:** Proposed and deferred. Architecture fixed in ADR-014; product
+sketch in `docs/modules/crow-du/PRODUKTSKISS_0_1.md`.
+
+Two-layer operating and maintenance instructions attached to building-graph
+objects: the professional D&U handling behind backbone authorization, and a
+mandatory layman layer (shut-off procedures, emergency triage, contact
+ladder) reachable by QR decal without login, both exportable to print.
+Regulatory drivers: Boverket's brandskydd D&U requirement (PBL technical
+property requirements) and the owner's systematic fire-protection work (SBA)
+under LSO. Must not introduce any Backbone dependency on the module.
+
 ## Crow Decision Language — CDL
 
 **Planned module:** `crow.cdl`
