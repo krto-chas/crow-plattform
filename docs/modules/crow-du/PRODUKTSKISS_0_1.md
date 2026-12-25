@@ -108,6 +108,24 @@ blinda fläck. pbdab:s/SDF:s dokumentproduktion är dessutom det `crow.du`
 INTE ska tävla med i första steget — fackhandlingen finns ofta redan; det
 osålda är att göra den användbar vid komponenten och begriplig för styrelsen.
 
+En tredje aktör ringar in luckan från förvaltarhållet: Vyer (Vyer
+Technologies AB, vyer.com, hittad via Meta-annons dec 2026) bygger en
+"digital tvilling" av fastigheten — ritningar, installationer, historik
+kopplade till platser, officiell kartdata (3 miljoner fastighetsgränser,
+9 miljoner byggnader) — med AI som svarar på frågor i klartext mot
+byggnadens data, strukturerar foton/PDF/Excel till rum och installationer
+(användaren bekräftar före sparande), tolkar gränsdragningslistor och
+föreslår underhållsprioritering. Målgruppen är professionell förvaltning,
+inte brf-styrelsen; Vyer ÄTER befintliga dokument men FÖRFATTAR ingen
+D&U-handling vid entreprenadöverlämningen, och något lekmannaskikt finns
+inte. Tre lärdomar: (1) luckan står kvar — författarpipelinen ur anbudet
+och QR-lekmannavyn är obesatta även av den modernaste aktören; (2) Vyers
+"inget ändras förrän användaren godkänner" visar att granskningsgrinden
+blivit branschhygien, inte differentiator — skriv in den i säljmaterialet
+men sälj inte på den; (3) Vyer marknadsför MCP-koppling (kundens egen AI
+mot plattformen, med organisationens behörigheter) som produktegenskap —
+första svenska proptech-exemplet, och ett spår för crow-plattformen.
+
 ## Produktidén i en mening
 
 Samma anläggningsdata, två vyer: den fackmässiga D&U-handlingen för tekniker
@@ -274,6 +292,10 @@ punkt ska ha ett medvetet svar innan byggstart. I fallande allvarlighetsgrad:
    D&U-värd dit andra entreprenörer bjuds in att lägga sina delar (gratis
    innehållsproducenter, växande inlåsning — men kräver behörighet per
    disciplin och gör oss till plattform)? Medvetet beslut, inte glidning.
+   Vyer (se Konkurrenslandskapet) skärper frågan: har förvaltaren redan en
+   digital tvilling är EXPORTERBARHET dit (strukturerad data, inte bara
+   PDF) värd mer än en egen läsapp — D&U-handlingen som matar förvaltarens
+   system blir ett säljargument i stället för en kanalkonflikt.
 4. **Förvaltarna — kanal eller konkurrent?** SBC/HSB teknisk förvaltning
    sitter redan vid styrelsens bord. White label till förvaltare skalar
    förbi den sega styrelseförsäljningen; OVK-kanalen är rätt för piloten,
@@ -313,6 +335,9 @@ inte ut folk.
 - SDF (sdfab.se, Funktioner → Manualer) — DU-modul i branschaffärssystem;
   flikmallar, rutinlistor, PDF/pärm/USB; entreprenören är användaren,
   slutläsaren beskrivs inte.
+- Vyer (vyer.com/sv/produkt/ai) — digital fastighetstvilling med AI-frågor,
+  dokumentstrukturering med bekräftelsegrind, gränsdragningstolkning och
+  MCP-koppling; förvaltarsidan, ingen D&U-författning, inget lekmannaskikt.
 - SCB: Fastighetstaxeringar 2025 (statistiknyhet 2026-02-19, brf största
   ägarkategorin, 28 000 taxeringsenheter, 1 970 mdkr) och Bostadsbeståndet
   2025-12-31 (brf äger 41 % av lägenheterna i flerbostadshus); HSB,
