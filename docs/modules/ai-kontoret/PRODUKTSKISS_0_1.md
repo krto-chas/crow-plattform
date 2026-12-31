@@ -76,9 +76,24 @@ Grunderna finns i flera punkter men ingen är komplett som PRODUKT
   löften när produkten levererar och avväpnar skepsisen före prisfrågan.
   Adopteras för AI-kontoret.
 - **Kanalen är validerad av andras annonsbudgetar:** målgruppen nås
-  bevisligen via Meta/Reels (Marytale, Zimla, Yesper och Vyer annonserar
-  alla där — fem fynd på samma kanal inräknat Macro);
-  demoformen är Yespers publika exempelsida. Marytale är komplement, inte
+  bevisligen via Meta/Reels (Marytale, Zimla, Yesper, Vyer, Projectra,
+  Ventverket, Notario och "Bokföringskit 2027" annonserar alla där — tio
+  fynd på samma kanal inräknat Macro, se även Ventverket-benchmarken i
+  OVK-produktvisionen); demoformen är Yespers publika exempelsida.
+- **Notario (notario.se, sedd 2027-01-01):** "beslut från möten blir
+  genomförda" — varje uppgift får ägare och följs upp tills den är klar,
+  mötesdata lagras i Stockholm; annonstext "Från mötesbeslut till
+  handling". Fristående produkt av exakt AI-kontorets protokollförmåga
+  (protokoll → AI-tolkade beslut → bevakningar med frist och push), men
+  generisk: uppgifterna landar i ett eget verktyg. AI-kontorets version
+  är domänbunden — fakturastopp, ÄTA och frister kopplas till projektet
+  och ekonomin, inte till en att-göra-lista. Lärdom: svensk datalagring
+  är ett säljargument de leder med (GDPR-kortet) — AI-kontoret
+  självhostar redan och kan säga detsamma. Vid det här laget har varje
+  delförmåga i skissen en egen Meta-annonserad ensamprodukt
+  (mailtolkning: Spiris 3,90 kr/st; styckning: Ventverket;
+  protokolluppföljning: Notario; kunskapen: Bokföringskit 199 kr) —
+  AI-kontoret säljer helheten där delarna hänger ihop. Marytale är komplement, inte
   konkurrent — de äger före förfrågan (leads, omdömen), AI-kontoret allt
   efter; deras lead landar i vår inkorg (integrationskandidat).
 - **Addons: bokföringsadaptrar.** BL finns (reverse-engineerad kunskap
