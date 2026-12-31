@@ -61,7 +61,16 @@ Relevans för CROW:
    vårt kärnflöde; omvänt är deras styckningsmotor en möjlig framtida
    underleverantör/integration för offertdelen snarare än något att bygga om.
 
-Källa: ventverket.se (startsida, /verktyg, /guider, /villkor).
+Bolagsfakta (allabolag 2026-12-31): Jenstad Group AB, org.nr 559614-6471,
+registrerat 2026-11-23 — fem veckor gammalt vid annonskampanjen. 0 anställda,
+25 tkr aktiekapital, säte Säffle, VD Jan Olof Patrik Forsling. Verksamhet:
+ventilationsinstallation + programvaruutveckling + IT-konsult. F-skatt men
+ännu ej momsregistrerat. Alltså en ensam montör-utvecklare som gick från
+bolagsregistrering till betald marknadsföring på en månad — bekräftar både
+hur snabbt nischen kan byggas av en person med branschkunskap och att
+Ventverket är ett embryo, inte en etablerad konkurrent.
+
+Källa: ventverket.se (startsida, /verktyg, /guider, /villkor); allabolag.se.
 
 ## Acceptans
 
