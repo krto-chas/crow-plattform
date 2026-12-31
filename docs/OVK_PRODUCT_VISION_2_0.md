@@ -30,6 +30,39 @@ Förutsättning: OVK 1.0 har passerat R1–R6 och fungerar i verklig besiktning.
 
 Ingen CAD-editor, schaktmodell eller driftkortsgenerator i 1.0. Lägenhetsmallar, nummerregler, beständiga don och korrekt fältdata ingår i 1.0 eftersom de direkt minskar besiktningsarbetet. React Flow eller annan editor utvärderas först i 2.0; inget ramverksbeslut nu. Generell plattformsutveckling för dessa funktioner skjuts också upp.
 
+## Benchmark: Ventverket (ventverket.se, sedd 2026-12-31 via Meta-annons)
+
+Ventverket (JENSTAD GROUP AB) är digitala verktyg för ventilationsbranschen:
+styckning av ventilation direkt från PDF-ritning eller IFC-modell till färdig
+materiallista (Lindab-/Bevego-underlag) med montagetid, BOM-konvertering från
+MagiCAD, kanal-/isolerings-/K-faktorkalkylatorer samt en AI-assistent för
+teknisk ventilationskunskap. Målgrupp: montörer, ledande montörer,
+projektledare och ventilationsföretag. Affärsmodell: öppna kalkylatorer som
+freemium-tratt, styckning/projekt bakom Premium/Företag; PDF-styckningen är
+i beta för utvalda konton.
+
+Relevans för CROW:
+
+1. **Överlapp mot kalkylkedjan, inte mot OVK/besiktning.** Ventverket stannar
+   vid underlaget (ritning → material → tid) och saknar allt efter kalkylen:
+   besiktning, protokoll, intyg, ekonomi, efterkalkyl. CROW:s differentiering
+   ligger i hela kedjan från verifierad fältdata till levererat intyg och
+   betald faktura — den positionen hotas inte.
+2. **Avlastar teknisk risk i CAD Light-spåret.** Att en liten aktör skeppar
+   deterministisk IFC-mängdning och PDF-tolkning av ventritningar i
+   webbläsaren visar att kedjan är byggbar utan CAD-motor. CROW:s CAD Light
+   har dock motsatt riktning: schematisk modell FRÅN verifierad inventering,
+   inte mängdning från ritning — ritningen är hos oss källa att jämföra mot,
+   inte sanning.
+3. **Kanalvalidering nummer åtta, första i egen nisch.** Branschspecifika
+   ventverktyg annonseras via Meta direkt mot montörer/projektledare — samma
+   kanal fungerar för OVK-appen och framtida ventmodul.
+4. **Bevakningspunkt:** om Ventverket adderar besiktning/OVK närmar de sig
+   vårt kärnflöde; omvänt är deras styckningsmotor en möjlig framtida
+   underleverantör/integration för offertdelen snarare än något att bygga om.
+
+Källa: ventverket.se (startsida, /verktyg, /guider, /villkor).
+
 ## Acceptans
 
 Testa äldre självdragshus med flera kanaler per skorstensstock, delad kök/WC-kanal, avvikande bottenplan, central F-fläkt och FTX. Flytt av grafiska objekt får inte ändra tekniska kopplingar. Export ska vara reproducerbar, läsbar och tydligt märka antaganden. Kontrollant verifierar driftkort och bedömer om ytterligare handlingar krävs.
