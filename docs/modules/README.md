@@ -15,6 +15,7 @@ Detta är den gemensamma ingången för planerade och befintliga verksamhetsmodu
 ## Moduler
 - [CROW GRC](crow-grc/README.md) – planerad fristående modul för styrning, risker, compliance och evidens.
 - [CROW Security](crow-security/README.md) – planerad säkerhetsmodul, inklusive Edge och nätverksinventering.
+- [CROW Vent](crow-vent/README.md) – befintlig ventilationsmodul; plan för ritningstolkning.
 
 ## Föreslagen statusvokabulär
 `idé` · `under utredning` · `föreslagen` · `beslutad` · `implementeras` · `verifierad` · `avförd`.
