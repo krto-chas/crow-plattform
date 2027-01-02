@@ -1,6 +1,6 @@
 # Ritningstolkning – plan 0.1
 
-**Datum:** 2026-12-31
+**Datum:** 2026-12-31, uppdaterad 2027-01-02
 **Status:** förslag, inget är byggt
 **Beslut som planen vilar på:** `docs/adr/ADR-015-drawing-interpretation.md`
 
@@ -60,6 +60,48 @@ bygger på det.
 **Klart när:** felen bland automatiskt godkända värden är kända för minst tre
 projekt från olika konsulter. Förslag till gräns: högst 1 procent. Försöket gav
 1,5 procent på ett enda projekt.
+
+## Tolkningsregler från första paketet
+
+Hela huset (tolv plan) byggdes i 3D utanför plattformen 2027-01-02. Produktägarens
+granskning gav regler som inte syns i geometrin:
+
+| Regel | Innebörd | Grund |
+|---|---|---|
+| Linjetyp anger höjd på rör | Heldragen: vid golv. Streckprickad: i tak. Streckad: under golvet, i taket på planet under | Härledd ur ritningarna, stämmer med produktägarens uppgift om radiatorrören. Övriga rörsystem ej bekräftade |
+| Radiatorer i serie | Slingan går vid golv och matas från planet under | Uppgift från produktägaren |
+| Stam mellan plan | Går vidare bara om planet ovanför har en stam i samma läge | Härledd |
+| Don under radiator | Matas från korridorkanalen på planet under med ingjutet rör, dimension 80, i kanalens ovankant | Uppgift från produktägaren, delvis utritad |
+| `3-SIDIG` | Bjälklaget är kanalens fjärde sida, kanalen ligger dikt mot taket | Tolkad, ej bekräftad |
+| Numrerad bubbla | Pekar på en förklaringslista på samma ritning | Avläst |
+
+Regeln om ingjutna rör gäller den här byggnaden. Regeln om linjetyp gäller den här
+konsultens ritsätt tills den har prövats på fler projekt. En regel ska därför bära
+sin räckvidd: byggnad, konsult eller generell.
+
+## Levande modell
+
+Modellen ska hållas uppdaterad när huset byggs om, inte göras om från början.
+Det ställer krav som behöver in redan i steg 1:
+
+- **Stabil identitet.** Samma don eller kanal behåller sitt ID när ritningarna
+  läses in på nytt. Försökets IFC-export gör nya ID varje gång och duger inte.
+- **Rättningar skilda från tolkning.** En manuell rättning sparas för sig och
+  läggs på efter varje ny tolkning. Den får aldrig skrivas över tyst.
+- **Tillstånd per del.** Befintlig, ny, ändrad, riven eller inte återfunnen.
+  En del som saknas i ett nytt underlag är inte automatiskt riven.
+- **Ändringslista.** Ett nytt underlag visas som skillnader mot gällande modell och
+  godkänns innan modellen ändras.
+- **Källa och datum.** Varje del visar vilken handling den kommer från. Uppgift som
+  kontrollerats på plats går före ritning.
+
+ADR-012 (föreslagen) lägger fastigheten på kundnivå med revisionshistorik och
+verifieringsstatus. Den levande modellen ska lagras där, och 3D, DXF och IFC är
+exporter ur den. Steg 1 kan göras utan grafen, men löpande uppdatering kräver
+ADR-012 steg 2 och 3.
+
+**Klart när:** en ombyggnad av ett plan har lästs in som ändringar, tidigare
+rättningar finns kvar och orörda delar har samma ID som förut.
 
 ## Det som behövs av produktägaren
 
